@@ -291,7 +291,7 @@ DEEPSEEK_API_KEY=sk-你的秘钥
 - 首屏无 3D / canvas / 视频；封面是由 slug 确定性生成的 SVG，零图片请求、无 CLS。
 - 全站图片（如将来加真实截图）走 `next/image` + AVIF，封面预算 ≤150KB。
 - 尊重 `prefers-reduced-motion`（角色不再自动插播动作，引擎基础呼吸保留）；`focus-visible` 环、跳转正文链接、320px 不横滚、`@media print` 单独适配。
-- 安全响应头：`X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy`（在 `next.config.ts` 的 `headers()` 里）。**没有上 CSP**：页面有主题初始化的内联脚本与 JSON-LD，上 CSP 需要 nonce 化，改动面大于收益，暂时不做。
+- 安全响应头：`X-Content-Type-Options`、`Referrer-Policy`、`Permissions-Policy`（在 `next.config.ts` 的 `headers()` 里；已刻意移除 `X-Frame-Options` 以允许跨源 iframe 预览）。**没有上 CSP**：页面有 JSON-LD 内联脚本，上 CSP 需要 nonce 化，改动面大于收益，暂时不做。
 - `/ask` 限流为进程内计数，带过期清理；单实例有效。
 
 ## 部署

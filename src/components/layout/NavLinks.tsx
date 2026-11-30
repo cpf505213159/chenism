@@ -27,19 +27,13 @@ export function NavLinks({
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'inline-block rounded px-2.5 py-1.5 text-[0.8125rem] transition-colors',
+                'inline-flex items-center rounded-md px-3 py-1.5 text-[0.8125rem] transition-colors',
                 active
-                  ? 'text-ink'
-                  : 'text-muted hover:text-ink',
+                  ? 'bg-accent-soft font-medium text-accent'
+                  : 'text-muted hover:bg-surface-2 hover:text-ink',
               )}
             >
               {item.label}
-              {active && (
-                <span
-                  aria-hidden
-                  className="mx-auto mt-1 block h-[1.5px] w-full max-w-[14px] bg-accent"
-                />
-              )}
             </Link>
           </li>
         );

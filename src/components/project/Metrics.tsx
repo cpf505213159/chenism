@@ -19,15 +19,32 @@ export function MetricRow({ metric, compact }: { metric: Metric; compact?: boole
   return (
     <div
       className={cn(
-        'flex flex-col gap-1 border-b border-line pb-4 last:border-0 last:pb-0',
-        compact && 'pb-3',
+        'flex flex-col gap-1.5 rounded-lg border border-line bg-bg/75 p-4',
+        compact && 'p-3',
       )}
     >
-      <div className="kicker">{metric.label}</div>
-      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+      <div className="flex items-center justify-between gap-2">
+        <span className="kicker text-muted">{metric.label}</span>
+        {metric.direction && (
+          <span
+            className={cn(
+              'inline-flex items-center gap-0.5 rounded-full border px-1.5 py-0.5 font-mono text-[0.64rem] font-medium',
+              metric.direction === 'down'
+                ? 'border-ok-border bg-ok-soft text-ok'
+                : 'border-accent-border bg-accent-soft text-accent',
+            )}
+            title={metric.direction === 'down' ? '数值下降（延迟/错误/成本类为改善）' : '数值上升'}
+          >
+            {metric.direction === 'down' ? <ArrowDown size={11} /> : <ArrowUp size={11} />}
+            {metric.direction === 'down' ? '下降' : '提升'}
+          </span>
+        )}
+      </div>
+
+      <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
         {hasBaseline && (
           <>
-            <span className="font-mono text-[0.95rem] text-faint line-through decoration-line-strong">
+            <span className="font-mono text-[0.88rem] text-faint line-through decoration-line-strong">
               {metric.baseline}
             </span>
             <span aria-hidden className="text-faint">
@@ -37,32 +54,23 @@ export function MetricRow({ metric, compact }: { metric: Metric; compact?: boole
         )}
         <span
           className={cn(
-            'font-semibold tracking-tight text-ink',
+            'font-bold tracking-tight text-ink',
             // 中文在等宽字体里会明显偏大，含 CJK 时退回正文字体，字号才和数字一致
             /[\u4e00-\u9fa5]/.test(metric.value) ? 'font-sans' : 'font-mono',
-            w > 13 ? 'text-[0.98rem]' : w > 10 ? 'text-[1.1rem]' : 'text-[1.35rem]',
+            w > 13 ? 'text-[0.98rem]' : w > 10 ? 'text-[1.12rem]' : 'text-[1.35rem]',
           )}
         >
           {metric.value}
         </span>
-        {metric.direction && (
-          <span
-            className={cn(
-              'ml-0.5 inline-flex items-center gap-0.5 text-[0.7rem]',
-              metric.direction === 'down' ? 'text-ok' : 'text-accent',
-            )}
-            title={metric.direction === 'down' ? '数值下降（延迟/错误类为改善）' : '数值上升'}
-          >
-            {metric.direction === 'down' ? <ArrowDown size={12} /> : <ArrowUp size={12} />}
-          </span>
-        )}
         {!hasBaseline && (
-          <span className="font-mono text-[0.65rem] uppercase tracking-widest text-faint">
+          <span className="rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.62rem] uppercase tracking-wider text-faint">
             绝对值
           </span>
         )}
       </div>
-      <p className="text-[0.78rem] leading-relaxed text-faint">衡量方式：{metric.method}</p>
+      <p className="mt-auto pt-1 text-[0.78rem] leading-relaxed text-faint">
+        衡量方式：{metric.method}
+      </p>
     </div>
   );
 }
@@ -70,7 +78,7 @@ export function MetricRow({ metric, compact }: { metric: Metric; compact?: boole
 export function MetricsPanel({ metrics, title }: { metrics: Metric[]; title?: string }) {
   if (metrics.length === 0) {
     return (
-      <div className="rounded-md border border-dashed border-line-strong p-5">
+      <div className="rounded-xl border border-dashed border-line-strong bg-surface p-5">
         <p className="kicker mb-2">结果</p>
         <p className="text-[0.9rem] leading-relaxed text-muted">
           这个项目还没有补充可量化结果。与其编一个数字，不如先空着——但空着本身也是一条信息：
@@ -82,8 +90,8 @@ export function MetricsPanel({ metrics, title }: { metrics: Metric[]; title?: st
 
   return (
     <div>
-      {title && <p className="kicker mb-4">{title}</p>}
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {title && <p className="kicker mb-4 text-accent">{title}</p>}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {metrics.map((m) => (
           <MetricRow key={`${m.label}-${m.value}`} metric={m} />
         ))}

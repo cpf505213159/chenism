@@ -13,17 +13,18 @@ export function DataSnapshot({ stats }: { stats: SiteStats }) {
 
   useEffect(() => {
     // 控制台里留一行提示，只打一次
+    const topCount = stats.stacks[0]?.count || 1;
     const bars = stats.stacks
       .map((s) => {
-        const len = Math.max(1, Math.round((s.count / stats.stacks[0].count) * 18));
+        const len = Math.max(1, Math.round((s.count / topCount) * 18));
         return `   ${s.name.padEnd(12, ' ')} ${'█'.repeat(len)} ${s.count}`;
       })
       .join('\n');
 
     console.log(
       `%c 数据快照 %c 按 Shift + D 打开\n\n${bars}\n\n 样本量 n=${stats.projects}，置信区间就不算了。`,
-      'background:#9a3b22;color:#fff;padding:2px 6px;border-radius:2px',
-      'color:#888',
+      'background:#1e4fd6;color:#fff;padding:2px 6px;border-radius:3px',
+      'color:#64748b',
     );
 
     const onKey = (event: KeyboardEvent) => {

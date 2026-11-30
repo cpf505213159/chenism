@@ -54,15 +54,15 @@ export function ProjectFilterBar({ stacks }: { stacks: StackOption[] }) {
 
   return (
     <div className="mb-8">
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => router.replace(pathname, { scroll: false })}
           className={cn(
-            'rounded-full border px-2.5 py-1 font-mono text-[0.7rem] tracking-wide transition-colors',
+            'rounded-full border px-3 py-1 font-mono text-[0.72rem] font-medium tracking-wide transition-colors',
             activeStacks.length === 0
-              ? 'border-ink bg-ink text-bg'
-              : 'border-line text-muted hover:border-line-strong hover:text-ink',
+              ? 'border-accent bg-accent text-white shadow-2xs'
+              : 'border-line bg-surface text-muted hover:border-accent-border hover:text-accent',
           )}
         >
           全部
@@ -76,19 +76,26 @@ export function ProjectFilterBar({ stacks }: { stacks: StackOption[] }) {
               onClick={() => toggle(s.name)}
               aria-pressed={isActive}
               className={cn(
-                'rounded-full border px-2.5 py-1 font-mono text-[0.7rem] tracking-wide transition-colors',
+                'rounded-full border px-3 py-1 font-mono text-[0.72rem] tracking-wide transition-colors',
                 isActive
-                  ? 'border-accent bg-accent-soft text-accent'
-                  : 'border-line text-muted hover:border-line-strong hover:text-ink',
+                  ? 'border-accent bg-accent text-white shadow-2xs'
+                  : 'border-line bg-surface text-muted hover:border-accent-border hover:bg-accent-soft/60 hover:text-accent',
               )}
             >
               {s.name}
-              <span className="ml-1 text-[0.62rem] text-faint">{s.count}</span>
+              <span
+                className={cn(
+                  'ml-1.5 text-[0.64rem]',
+                  isActive ? 'text-white/80' : 'text-faint',
+                )}
+              >
+                {s.count}
+              </span>
             </button>
           );
         })}
         {activeStacks.length > 0 && visibleCount !== null && (
-          <span className="ml-1 font-mono text-[0.68rem] text-faint">
+          <span className="ml-1 rounded-full bg-accent-soft px-2.5 py-0.5 font-mono text-[0.68rem] font-medium text-accent">
             命中 {visibleCount} 个
           </span>
         )}

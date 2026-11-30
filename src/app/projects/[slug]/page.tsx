@@ -108,30 +108,30 @@ export default async function ProjectDetailPage({
       />
 
       {/* 头部 */}
-      <header className="border-b border-line">
+      <header className="bg-hero-canvas border-b border-line">
         <Container className="pb-10 pt-8 sm:pb-14 sm:pt-10">
-          <nav className="mb-8 flex items-center gap-2 font-mono text-[0.7rem] text-faint">
+          <nav className="mb-7 flex items-center gap-2 font-mono text-[0.72rem] text-faint">
             <Link href="/projects" className="transition-colors hover:text-accent">
-              项目
+              项目库
             </Link>
             <span aria-hidden>/</span>
             <span className="text-muted">{project.slug}</span>
           </nav>
 
-          <div className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-[1.45fr_1fr] lg:items-center">
             <div>
               <div className="mb-4 flex flex-wrap items-center gap-3">
                 <StatusBadge status={project.status} />
-                <span className="font-mono text-[0.7rem] text-faint">
+                <span className="font-mono text-[0.72rem] text-faint">
                   {formatPeriod(project.period)}
                 </span>
               </div>
 
-              <h1 className="text-[clamp(1.9rem,4.2vw,2.85rem)] font-semibold leading-[1.08] tracking-[-0.035em]">
+              <h1 className="text-[clamp(1.9rem,4.2vw,2.8rem)] font-bold leading-[1.1] tracking-[-0.032em] text-ink">
                 {project.title}
               </h1>
 
-              <p className="mt-4 max-w-[52ch] text-[1rem] leading-relaxed text-muted">
+              <p className="mt-4 max-w-[54ch] text-[1rem] leading-relaxed text-muted">
                 {project.summary}
               </p>
 
@@ -141,7 +141,7 @@ export default async function ProjectDetailPage({
               </div>
             </div>
 
-            <div className="aspect-[16/9] overflow-hidden rounded-lg border border-line lg:aspect-[16/10]">
+            <div className="card-surface aspect-[16/9] overflow-hidden rounded-xl border border-line bg-surface lg:aspect-[16/10]">
               {project.cover ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -165,8 +165,8 @@ export default async function ProjectDetailPage({
       </header>
 
       {/* TL;DR 元信息 */}
-      <div className="border-b border-line bg-surface/60">
-        <Container className="grid gap-6 py-7 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="border-b border-line bg-surface">
+        <Container className="grid gap-6 py-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
             ['角色', project.role],
             ['周期', formatPeriod(project.period)],
@@ -175,7 +175,7 @@ export default async function ProjectDetailPage({
           ].map(([k, v]) => (
             <div key={k}>
               <p className="kicker mb-1.5">{k}</p>
-              <p className="text-[0.85rem] leading-relaxed text-ink">{v}</p>
+              <p className="text-[0.85rem] font-medium leading-relaxed text-ink">{v}</p>
             </div>
           ))}
         </Container>
@@ -185,13 +185,13 @@ export default async function ProjectDetailPage({
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-16">
           <div className="min-w-0">
             {project.metrics.length > 0 && (
-              <section className="mb-14 rounded-lg border border-line bg-surface p-6 sm:p-7">
-                <MetricsPanel metrics={project.metrics} title="结果（含衡量方式）" />
+              <section className="card-surface mb-12 rounded-xl border border-line bg-surface p-5 sm:p-6">
+                <MetricsPanel metrics={project.metrics} title="核心结果（含衡量口径）" />
               </section>
             )}
 
             {project.confidentiality && (
-              <p className="mb-8 border-l-2 border-line-strong pl-3 text-[0.78rem] leading-relaxed text-faint">
+              <p className="mb-8 rounded-r-lg border-l-2 border-accent/60 bg-accent-soft/45 py-2.5 pl-3.5 pr-3 text-[0.8rem] leading-relaxed text-muted">
                 {project.confidentiality}
               </p>
             )}
@@ -210,7 +210,7 @@ export default async function ProjectDetailPage({
                         href={l.url}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1.5 text-[0.85rem] text-accent underline underline-offset-4"
+                        className="inline-flex items-center gap-1.5 text-[0.86rem] font-medium text-accent underline decoration-accent-border underline-offset-4 hover:decoration-accent"
                       >
                         {l.label}
                         <ArrowUpRight size={12} />
@@ -225,7 +225,7 @@ export default async function ProjectDetailPage({
           {/* 目录 */}
           {headings.length > 0 && (
             <aside className="hidden lg:block">
-              <div className="sticky top-24">
+              <div className="sticky top-24 rounded-xl border border-line bg-surface p-4 card-surface">
                 <p className="kicker mb-3">本文目录</p>
                 <ul className="space-y-2 border-l border-line pl-3">
                   {headings.map((h) => (
@@ -240,7 +240,7 @@ export default async function ProjectDetailPage({
                   ))}
                 </ul>
                 {project.repo.source !== 'none' && (
-                  <p className="mt-6 border-t border-line pt-3 font-mono text-[0.65rem] leading-relaxed text-faint">
+                  <p className="mt-5 border-t border-line pt-3 font-mono text-[0.65rem] leading-relaxed text-faint">
                     {project.repo.source === 'cache'
                       ? `仓库数据：构建时缓存${project.repo.asOf ? `（截至 ${project.repo.asOf}）` : ''}`
                       : `仓库数据：仓库快照${project.repo.asOf ? `（截至 ${project.repo.asOf}）` : ''}`}
@@ -253,15 +253,15 @@ export default async function ProjectDetailPage({
       </Container>
 
       {/* 上一个 / 下一个 */}
-      <nav className="border-t border-line" aria-label="项目导航">
+      <nav className="border-t border-line bg-surface/60" aria-label="项目导航">
         <Container className="grid gap-4 py-8 sm:grid-cols-2">
           {prev ? (
             <Link
               href={`/projects/${prev.slug}`}
-              className="group flex flex-col gap-1 border-line py-2 sm:border-r sm:pr-6"
+              className="card-hover group flex flex-col gap-1.5 rounded-xl border border-line bg-surface p-5"
             >
               <span className="kicker">← 上一个</span>
-              <span className="text-[0.9rem] transition-colors group-hover:text-accent">
+              <span className="text-[0.95rem] font-medium text-ink transition-colors group-hover:text-accent">
                 {prev.title}
               </span>
             </Link>
@@ -271,20 +271,20 @@ export default async function ProjectDetailPage({
           {next ? (
             <Link
               href={`/projects/${next.slug}`}
-              className="group flex flex-col gap-1 py-2 sm:items-end sm:pl-6 sm:text-right"
+              className="card-hover group flex flex-col gap-1.5 rounded-xl border border-line bg-surface p-5 sm:items-end sm:text-right"
             >
               <span className="kicker">下一个 →</span>
-              <span className="text-[0.9rem] transition-colors group-hover:text-accent">
+              <span className="text-[0.95rem] font-medium text-ink transition-colors group-hover:text-accent">
                 {next.title}
               </span>
             </Link>
           ) : (
             <Link
               href="/projects"
-              className="group flex flex-col gap-1 py-2 sm:items-end sm:pl-6 sm:text-right"
+              className="card-hover group flex flex-col gap-1.5 rounded-xl border border-line bg-surface p-5 sm:items-end sm:text-right"
             >
               <span className="kicker">回到</span>
-              <span className="inline-flex items-center gap-1.5 text-[0.9rem] transition-colors group-hover:text-accent">
+              <span className="inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-ink transition-colors group-hover:text-accent">
                 全部项目
                 <ArrowRight size={13} />
               </span>

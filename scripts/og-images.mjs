@@ -21,14 +21,11 @@ const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage({
   viewport: { width: 1200, height: 630 },
   deviceScaleFactor: 1,
-  colorScheme: 'dark',
+  colorScheme: 'light',
 });
 
 for (const slug of slugs) {
   await page.goto(`${BASE}/og/${slug}`, { waitUntil: 'networkidle' });
-  await page.evaluate(() => {
-    document.documentElement.dataset.theme = 'dark';
-  });
   await page.waitForTimeout(120);
   await page.screenshot({ path: `public/og/${slug}.png` });
   console.log(`✓ public/og/${slug}.png`);

@@ -1,29 +1,31 @@
 @import "tailwindcss";
 
 /*
- * 单一配色：冷白纸面 + 近黑墨 + 朱砂。
+ * 配色系统：清瓷冷白 + 深岩墨 + 精研钴蓝 + 分析松石绿。
  *
- * 上一版底色偏暖黄（#f6f4ef），和白卡片只差一点点明度，整体发灰、层次糊；
- * 备注文字也偏浅，小字读起来费劲。这一版把三件事重新校准：
- *
- * 1. 背景去黄、卡片纯白 —— 两者拉开明度差，卡片自然浮起来，不靠重边框；
- * 2. 文字分三级且都加深 —— 正文 ~19:1、次级 ~7.6:1、备注 ~4.6:1，
- *    每级都够读，层级靠深浅而不是靠字号硬撑；
- * 3. 朱砂提纯加深 —— 在冷白底上对比度 ~6.6:1，点缀处一眼能看到。
+ * 为数据分析师个人站重新校准的三层视觉体系：
+ * 1. 画布（#f6f8fb）与纯白卡片（#ffffff）拉开清透的冷白明度差，配合极浅冷灰投影自然浮起；
+ * 2. 文字三级深岩灰（~17.5:1 / ~7.4:1 / ~4.7:1），全部满足 WCAG AA，阅读通透不发灰；
+ * 3. 主强调色精研钴蓝（#1e4fd6，对比度 ~6.7:1）配松石绿（#0f766e，用于正向/下降改善指标），
+ *    与图表可视化及右下角看板娘 Hiyori 的藏青/蓝丝带视觉自然统一。
  */
 :root {
-  --bg: #f4f4f2;
+  --bg: #f6f8fb;
   --surface: #ffffff;
-  --surface-2: #ebeae7;
-  --text: #0e0e0d;
-  --muted: #55534f;
-  --faint: #7c7972;
-  --line: #e3e1dc;
-  --line-strong: #c8c4bc;
-  --accent: #9a3b22;
-  --accent-hover: #7d2e18;
-  --accent-soft: #f9ece7;
-  --ok: #2e6a41;
+  --surface-2: #eef2f7;
+  --text: #0f172a;
+  --muted: #475569;
+  --faint: #64748b;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --accent: #1e4fd6;
+  --accent-hover: #173fb2;
+  --accent-soft: #eff5ff;
+  --accent-border: #c7d9fc;
+  --ok: #0f766e;
+  --ok-soft: #edfbf8;
+  --ok-border: #bae6dd;
+  --warn: #b45309;
 }
 
 @theme inline {
@@ -36,8 +38,13 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
   --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-border: var(--ok-border);
+  --color-warn: var(--warn);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
@@ -74,7 +81,7 @@
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 3px;
   }
 
   h1, h2, h3, h4 {
@@ -100,8 +107,9 @@
 @layer components {
   .kicker {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.16em;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--faint);
     font-variant-numeric: tabular-nums;
@@ -110,14 +118,30 @@
   .display {
     /* 更大 + 略紧的字距，让标题和正文拉开明确的层级差；
        中文不宜收得太狠，-0.036em 是不会粘连的临界附近 */
-    font-size: clamp(2.4rem, 5.6vw, 3.9rem);
-    line-height: 1.04;
+    font-size: clamp(2.4rem, 5.6vw, 3.85rem);
+    line-height: 1.06;
     letter-spacing: -0.036em;
-    font-weight: 680;
+    font-weight: 700;
   }
 
   .hairline {
     border-top: 1px solid var(--line);
+  }
+
+  /* 轻工程图纸网格背景：纯 CSS 零图片、零 JS，只在头部做极克制的视觉氛围 */
+  .bg-hero-canvas {
+    background-color: var(--surface);
+    background-image:
+      radial-gradient(64% 85% at 88% -8%, rgba(30, 79, 214, 0.09), transparent 70%),
+      radial-gradient(48% 70% at 8% 105%, rgba(15, 118, 110, 0.07), transparent 68%),
+      radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 22px 22px;
+  }
+
+  .bg-subtle-glow {
+    background-image:
+      radial-gradient(60% 90% at 92% 0%, rgba(30, 79, 214, 0.065), transparent 72%),
+      radial-gradient(45% 80% at 6% 100%, rgba(15, 118, 110, 0.05), transparent 70%);
   }
 
   .link-underline {
@@ -131,9 +155,17 @@
     color: var(--accent);
   }
 
+  .card-surface {
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 4px 12px -4px rgba(15, 23, 42, 0.03);
+  }
+
   .card-hover {
-    /* 静态一层极淡的落影：卡片从纸面上"浮"起来，靠明度差而不是粗边框 */
-    box-shadow: 0 1px 2px rgba(14, 14, 13, 0.04);
+    /* 静态极淡双层投影：卡片自然从冷白纸面浮起，悬停带微钴蓝光晕 */
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 4px 12px -4px rgba(15, 23, 42, 0.03);
     transition:
       transform 240ms cubic-bezier(0.22, 0.7, 0.28, 1),
       border-color 240ms ease,
@@ -142,23 +174,68 @@
   }
   .card-hover:hover {
     transform: translateY(-3px);
-    border-color: var(--line-strong);
-    box-shadow: 0 14px 30px -14px rgba(14, 14, 13, 0.16);
+    border-color: var(--accent-border);
+    box-shadow:
+      0 16px 32px -14px rgba(15, 23, 42, 0.13),
+      0 4px 14px -4px rgba(30, 79, 214, 0.09);
+  }
+
+  /* 主按钮与次按钮：全站统一质感 */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 6px 16px -6px rgba(30, 79, 214, 0.45);
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1), 0 10px 22px -8px rgba(30, 79, 214, 0.55);
+  }
+  .btn-primary:active {
+    transform: translateY(0.5px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line-strong);
+    background-color: var(--surface);
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent-border);
+    background-color: var(--accent-soft);
+    color: var(--accent);
   }
 
   /* MDX 正文 */
   .prose-site {
-    font-size: 1.0625rem;
-    line-height: 1.78;
-    color: color-mix(in oklab, var(--text) 92%, transparent);
+    font-size: 1.03125rem;
+    line-height: 1.8;
+    color: color-mix(in oklab, var(--text) 90%, transparent);
   }
   .prose-site > * + * { margin-top: 1.15em; }
   .prose-site h2 {
     margin-top: 2.6em;
-    margin-bottom: 0.7em;
-    font-size: 1.375rem;
-    font-weight: 620;
-    letter-spacing: -0.02em;
+    margin-bottom: 0.75em;
+    padding-bottom: 0.4em;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.35rem;
+    font-weight: 650;
+    letter-spacing: -0.022em;
+    color: var(--text);
     scroll-margin-top: 96px;
   }
   .prose-site h3 {
@@ -166,6 +243,7 @@
     margin-bottom: 0.5em;
     font-size: 1.0625rem;
     font-weight: 640;
+    color: var(--text);
     scroll-margin-top: 96px;
   }
   .prose-site p { margin-top: 0; }
@@ -174,59 +252,72 @@
   .prose-site a {
     color: var(--accent);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-color: var(--accent-border);
+    text-decoration-thickness: 1.5px;
     text-underline-offset: 3px;
+    transition: color 150ms ease, text-decoration-color 150ms ease;
   }
-  .prose-site a:hover { color: var(--accent-hover); }
+  .prose-site a:hover {
+    color: var(--accent-hover);
+    text-decoration-color: var(--accent);
+  }
   .prose-site ul, .prose-site ol {
     padding-left: 1.15em;
     display: flex;
     flex-direction: column;
-    gap: 0.45em;
+    gap: 0.5em;
   }
   .prose-site ul { list-style: none; }
-  .prose-site ul > li { position: relative; padding-left: 0.95em; }
+  .prose-site ul > li { position: relative; padding-left: 1em; }
   .prose-site ul > li::before {
     content: "";
     position: absolute;
     left: 0;
     top: 0.72em;
-    width: 5px;
-    height: 1px;
-    background: var(--line-strong);
+    width: 6px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: var(--accent);
+    opacity: 0.55;
   }
   .prose-site ol { list-style: decimal; }
   .prose-site ol > li::marker {
     font-family: var(--font-mono);
     font-size: 0.8em;
-    color: var(--faint);
+    color: var(--accent);
   }
   .prose-site blockquote {
-    border-left: 2px solid var(--accent);
-    padding: 0.15em 0 0.15em 1.1em;
+    border-left: 3px solid var(--accent);
+    background: var(--accent-soft);
+    border-radius: 0 0.5rem 0.5rem 0;
+    padding: 0.75em 1.15em;
     color: var(--muted);
-    font-size: 0.97em;
+    font-size: 0.96em;
   }
   .prose-site code {
     font-family: var(--font-mono);
-    font-size: 0.85em;
+    font-size: 0.84em;
     background: var(--surface-2);
     border: 1px solid var(--line);
-    padding: 0.12em 0.4em;
-    border-radius: 3px;
+    color: var(--text);
+    padding: 0.12em 0.42em;
+    border-radius: 4px;
   }
   .prose-site pre {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 1em 1.15em;
+    background: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 0.625rem;
+    padding: 1.05em 1.25em;
     overflow-x: auto;
-    font-size: 0.85rem;
-    line-height: 1.65;
+    font-size: 0.84rem;
+    line-height: 1.68;
+    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.25);
   }
   .prose-site pre code {
     background: none;
     border: 0;
+    color: inherit;
     padding: 0;
     font-size: inherit;
   }
@@ -238,23 +329,30 @@
   .prose-site table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.925rem;
+    font-size: 0.915rem;
     display: block;
     overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
   }
   .prose-site th, .prose-site td {
     border-bottom: 1px solid var(--line);
-    padding: 0.6em 0.75em;
+    padding: 0.65em 0.85em;
     text-align: left;
     vertical-align: top;
   }
+  .prose-site tr:last-child td {
+    border-bottom: 0;
+  }
   .prose-site th {
+    background: var(--surface-2);
     font-family: var(--font-mono);
     font-size: 0.7rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--faint);
-    font-weight: 500;
+    color: var(--muted);
+    font-weight: 600;
   }
 
   /* 站内问答角色：轻微起伏 + 眨眼 + 发梢摆动 */
@@ -297,14 +395,16 @@
   /* 打印：简历页 */
   @media print {
     :root {
-      --bg: #fff; --surface: #fff; --surface-2: #fff;
+      --bg: #fff; --surface: #fff; --surface-2: #f8fafc;
       --text: #000; --muted: #333; --faint: #555;
-      --line: #ccc; --line-strong: #999; --accent: #000; --accent-soft: #fff;
+      --line: #d4d4d8; --line-strong: #999; --accent: #000; --accent-soft: #fff;
+      --accent-border: #ccc; --ok: #000; --ok-soft: #fff; --ok-border: #ccc;
     }
     .no-print { display: none !important; }
-    body { font-size: 10.5pt; line-height: 1.5; }
+    body { font-size: 10.5pt; line-height: 1.5; background: #fff !important; }
     a { text-decoration: none; color: inherit; }
     .print-page { break-inside: avoid; }
+    .card-surface, .card-hover { box-shadow: none !important; }
     @page { margin: 14mm 15mm; size: A4; }
   }
 }

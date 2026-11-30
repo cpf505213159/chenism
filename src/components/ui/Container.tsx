@@ -39,9 +39,9 @@ export function Section({
         {(label || title) && (
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              {label && <p className="kicker mb-3.5">{label}</p>}
+              {label && <p className="kicker mb-3 text-accent">{label}</p>}
               {title && (
-                <h2 className="text-[1.4rem] font-semibold leading-[1.25] tracking-[-0.028em] sm:text-[1.7rem]">
+                <h2 className="text-[1.45rem] font-bold leading-[1.24] tracking-[-0.028em] text-ink sm:text-[1.75rem]">
                   {title}
                 </h2>
               )}

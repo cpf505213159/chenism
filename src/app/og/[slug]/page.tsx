@@ -24,6 +24,9 @@ export default async function OgCardPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const rawHost = new URL(site.url).hostname;
+  const displayHost =
+    rawHost === 'localhost' || rawHost === '127.0.0.1' ? site.handle : rawHost;
 
   if (slug === 'home') {
     return (
@@ -39,7 +42,8 @@ export default async function OgCardPage({
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          background: 'var(--bg)',
+          background: 'linear-gradient(135deg, #ffffff 0%, #f6f8fb 60%, #edfbf8 100%)',
+          borderTop: '8px solid var(--accent)',
           color: 'var(--text)',
         }}
       >
@@ -79,7 +83,7 @@ export default async function OgCardPage({
             color: 'var(--faint)',
           }}
         >
-          <span>{new URL(site.url).hostname}</span>
+          <span>{displayHost}</span>
           <span>{site.location}</span>
         </div>
       </div>
@@ -111,7 +115,8 @@ export default async function OgCardPage({
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '72px 80px',
-        background: 'var(--bg)',
+        background: 'linear-gradient(135deg, #ffffff 0%, #f6f8fb 60%, #edfbf8 100%)',
+        borderTop: '8px solid var(--accent)',
         color: 'var(--text)',
       }}
     >
@@ -186,7 +191,7 @@ export default async function OgCardPage({
         <span>
           {year} · {project.role}
         </span>
-        <span>{new URL(site.url).hostname}</span>
+        <span>{displayHost}</span>
       </div>
     </div>
   );
