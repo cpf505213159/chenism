@@ -6,7 +6,7 @@
     "url": "https://chenism.dev",
     "summary": "2023 年从洛阳理工学院软件工程专业毕业，毕业后在一家 top 级教培做客服体验分析，后进入电商平台做用户增长与经营分析。日常工作是先把模糊的业务诉求翻译成可验证的假设，再用 SQL 与 Python 把答案算出来，最后推动它变成动作。习惯给结论配口径：每个数字都能说清数据源、时间窗与统计方法。",
     "location": {
-      "city": "杭州",
+      "city": "武汉",
       "countryCode": "CN"
     },
     "profiles": [
@@ -37,7 +37,7 @@
         "scikit-learn",
         "Power BI"
       ],
-      "location": "杭州"
+      "location": "武汉"
     },
     {
       "name": "某教培集团",
