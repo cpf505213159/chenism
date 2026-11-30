@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/Container';
 import { CoverArt } from '@/components/ui/CoverArt';
 import { MetricsPanel } from '@/components/project/Metrics';
 import { RepoStatBadges, SourceButtons, StatusBadge } from '@/components/project/ProjectCard';
+import { TableOfContents } from '@/components/project/TableOfContents';
 import { ArrowRight, ArrowUpRight } from '@/components/ui/Icons';
 import {
   getAdjacentProjects,
@@ -12,7 +13,7 @@ import {
   getProject,
 } from '@/lib/content/repository';
 import { compileMdx, extractHeadings } from '@/lib/content/mdx';
-import { formatPeriod } from '@/lib/utils/format';
+import { formatPeriod, readingMinutes } from '@/lib/utils/format';
 import { site } from '@/data/site';
 
 type Params = { slug: string };
@@ -81,6 +82,7 @@ export default async function ProjectDetailPage({
 
   const MDX = await compileMdx(project.body);
   const headings = extractHeadings(project.body);
+  const minutes = readingMinutes(project.body);
   const { prev, next } = getAdjacentProjects(slug);
   const index = getAllProjects().findIndex((p) => p.slug === slug) + 1;
 
@@ -124,6 +126,10 @@ export default async function ProjectDetailPage({
                 <StatusBadge status={project.status} />
                 <span className="font-mono text-[0.72rem] text-faint">
                   {formatPeriod(project.period)}
+                </span>
+                <span aria-hidden className="text-line-strong">·</span>
+                <span className="font-mono text-[0.72rem] text-faint">
+                  约 {minutes} 分钟阅读
                 </span>
               </div>
 
@@ -222,23 +228,12 @@ export default async function ProjectDetailPage({
             )}
           </div>
 
-          {/* 目录：无卡片包裹，纯细线边栏 */}
+          {/* 目录：无卡片包裹，纯细线边栏 + 滚动高亮 */}
           {headings.length > 0 && (
             <aside className="hidden lg:block">
               <div className="sticky top-24">
                 <p className="kicker mb-3">本文目录</p>
-                <ul className="space-y-2 border-l border-line-strong pl-3.5">
-                  {headings.map((h) => (
-                    <li key={h.id} className={h.level === 3 ? 'pl-3' : undefined}>
-                      <a
-                        href={`#${h.id}`}
-                        className="block text-[0.8rem] leading-snug text-muted transition-colors hover:text-accent"
-                      >
-                        {h.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <TableOfContents headings={headings} />
                 {project.repo.source !== 'none' && (
                   <p className="mt-6 border-t border-line pt-3 font-mono text-[0.66rem] leading-relaxed text-faint">
                     {project.repo.source === 'cache'

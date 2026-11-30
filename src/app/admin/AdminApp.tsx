@@ -191,13 +191,20 @@ export function AdminApp({ user }: { user: string }) {
             改动只写入 <code className="font-mono">content/</code>，不碰代码；保存后页面与站内检索会立即刷新。
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
         <Link
           href="/"
           className="rounded-md border border-line px-3 py-1.5 text-[0.82rem] text-muted hover:text-ink"
         >
           ← 返回站点
         </Link>
+        <a
+          href="/api/admin/export"
+          className="rounded-md border border-line px-3 py-1.5 text-[0.82rem] text-muted hover:border-accent hover:text-accent"
+          title="将当前站点配置、简历与全部项目打包为 JSON 下载到本地"
+        >
+          导出备份
+        </a>
         <span className="font-mono text-[0.72rem] text-faint">
           {user}
           {dirty && <span className="ml-1.5 text-accent">· 未保存</span>}
@@ -300,6 +307,59 @@ export function AdminApp({ user }: { user: string }) {
           </Field>
 
           <div className={card}>
+            <p className="mb-1 text-[0.85rem] font-medium">首页右侧规格栏</p>
+            <p className="mb-3 text-[0.72rem] text-faint">
+              展示在首页大标题右侧的 4 条核心概况（如所在地、工作经验、关注方向、分析习惯）。
+            </p>
+            <div className="space-y-2">
+              {(state.site.specs ?? []).map((item: AnyRecord, i: number) => (
+                <div key={i} className="flex gap-2">
+                  <input
+                    className={`${input} max-w-[140px]`}
+                    value={item.label ?? ''}
+                    placeholder="标签"
+                    onChange={(e) => {
+                      const specs = [...(state.site.specs ?? [])];
+                      specs[i] = { ...item, label: e.target.value };
+                      patchSite({ specs });
+                    }}
+                  />
+                  <input
+                    className={input}
+                    value={item.value ?? ''}
+                    placeholder="内容"
+                    onChange={(e) => {
+                      const specs = [...(state.site.specs ?? [])];
+                      specs[i] = { ...item, value: e.target.value };
+                      patchSite({ specs });
+                    }}
+                  />
+                  <button
+                    type="button"
+                    className="shrink-0 rounded-md border border-line px-2 text-[0.75rem] text-faint hover:text-accent"
+                    onClick={() =>
+                      patchSite({
+                        specs: (state.site.specs ?? []).filter((_: unknown, j: number) => j !== i),
+                      })
+                    }
+                  >
+                    删
+                  </button>
+                </div>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="mt-3 rounded-md border border-line px-2.5 py-1 text-[0.78rem] text-muted hover:text-ink"
+              onClick={() =>
+                patchSite({ specs: [...(state.site.specs ?? []), { label: '', value: '' }] })
+              }
+            >
+              + 添加条目
+            </button>
+          </div>
+
+          <div className={card}>
             <p className="mb-3 text-[0.85rem] font-medium">社交链接</p>
             <div className="space-y-2">
               {(state.site.socials ?? []).map((s: AnyRecord, i: number) => (
@@ -374,6 +434,14 @@ export function AdminApp({ user }: { user: string }) {
       {/* 简历 */}
       {tab === 'resume' && (
         <div className="space-y-6">
+          <p className="border-l-2 border-accent bg-surface-2/70 px-3.5 py-2 text-[0.78rem] leading-relaxed text-muted">
+            保存后 <code className="font-mono">/resume</code> 页面、
+            <code className="font-mono">/resume.json</code> 与站内检索会立刻生效；首页「下载简历 PDF」指向静态文件，如需更新可在{' '}
+            <Link href="/resume" className="text-accent underline underline-offset-2">
+              简历页
+            </Link>{' '}
+            直接打印导出或运行 <code className="font-mono">pnpm print:resume</code>。
+          </p>
           <Field title="个人概述">
             <textarea
               className={area}

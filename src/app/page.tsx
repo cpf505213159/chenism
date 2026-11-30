@@ -73,17 +73,20 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* 右侧规格栏：刊物边栏式细线排布，不做白底圆角卡片 */}
+            {/* 右侧规格栏：刊物边栏式细线排布，内容可在 /admin 基本信息中直接编辑 */}
             <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line-strong pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              {[
-                ['所在地', site.location],
-                ['工作经验', '3 年+ 全职 · 电商全链路'],
-                ['关注方向', '用户增长、商品经营与大促复盘'],
-                ['分析习惯', '结论必须能说清口径与统计方法'],
-              ].map(([k, v]) => (
-                <div key={k}>
-                  <dt className="kicker mb-1.5">{k}</dt>
-                  <dd className="text-[0.86rem] leading-relaxed text-ink">{v}</dd>
+              {(site.specs && site.specs.length > 0
+                ? site.specs
+                : [
+                    { label: '所在地', value: site.location },
+                    { label: '工作经验', value: '3 年+ 全职 · 客服体验 → 电商增长' },
+                    { label: '关注方向', value: '用户增长、商品经营与大促复盘' },
+                    { label: '分析习惯', value: '结论必须能说清口径与统计方法' },
+                  ]
+              ).map(({ label, value }) => (
+                <div key={label}>
+                  <dt className="kicker mb-1.5">{label}</dt>
+                  <dd className="text-[0.86rem] leading-relaxed text-ink">{value}</dd>
                 </div>
               ))}
             </dl>

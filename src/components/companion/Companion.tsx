@@ -19,11 +19,13 @@ const EXAMPLES = ['哪个项目用到了时间序列', '有没有做过用户分
 
 /**
  * 悬浮的站内问答角色。
- * 交互原则：不遮挡正文、不弹模态遮罩、不自动抢焦点，默认只占右下角一小块。
+ * 交互原则：不遮挡正文、不弹模态遮罩、不自动抢焦点；
+ * 移动端默认收起为克制的角落入口，避免小屏遮字；桌面端支持随时收起/还原角色。
  */
 export function Companion() {
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const [open, setOpen] = useState(false);
   const [peek, setPeek] = useState(false);
   // 角色是否已经就位（Live2D 渲染完成，或降级为静态头像）；就位后收掉出场粒子
@@ -37,13 +39,30 @@ export function Companion() {
   const moodTimer = useRef<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  // 等首屏文字 paint 后再挂载，上限 250ms，避免和 LCP 抢带宽
+  // 等首屏文字 paint 后再挂载，上限 250ms，避免和 LCP 抢带宽；
+  // 同时按会话偏好或视口宽度决定是否默认收起角色（移动端默认收起，避免挡字）
   useEffect(() => {
+    const boot = () => {
+      try {
+        const saved = sessionStorage.getItem('companion:min');
+        if (saved === '1') {
+          setMinimized(true);
+        } else if (saved === '0') {
+          setMinimized(false);
+        } else if (window.innerWidth < 640) {
+          setMinimized(true);
+        }
+      } catch {
+        if (window.innerWidth < 640) setMinimized(true);
+      }
+      setMounted(true);
+    };
+
     if (typeof window.requestIdleCallback === 'function') {
-      const handle = window.requestIdleCallback(() => setMounted(true), { timeout: 250 });
+      const handle = window.requestIdleCallback(boot, { timeout: 250 });
       return () => window.cancelIdleCallback(handle);
     }
-    const timer = window.setTimeout(() => setMounted(true), 250);
+    const timer = window.setTimeout(boot, 250);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -54,9 +73,9 @@ export function Companion() {
     [],
   );
 
-  // 第一次来的人，过一会儿冒个气泡；看过就不再打扰
+  // 第一次来的人且角色展开时，过一会儿冒个气泡；看过就不再打扰
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || minimized) return;
     try {
       if (localStorage.getItem('companion:seen') === '1') return;
     } catch {
@@ -64,7 +83,7 @@ export function Companion() {
     }
     const timer = window.setTimeout(() => setPeek(true), 6000);
     return () => window.clearTimeout(timer);
-  }, [mounted]);
+  }, [mounted, minimized]);
 
   // ESC 关闭
   useEffect(() => {
@@ -119,6 +138,19 @@ export function Companion() {
     [busy, input],
   );
 
+  function setMin(next: boolean) {
+    setMinimized(next);
+    if (next) {
+      setPeek(false);
+      setFigureReady(false);
+    }
+    try {
+      sessionStorage.setItem('companion:min', next ? '1' : '0');
+    } catch {
+      /* 隐私模式下忽略 */
+    }
+  }
+
   function toggle() {
     setOpen((v) => !v);
     setPeek(false);
@@ -148,6 +180,15 @@ export function Companion() {
                 <span className="font-mono text-[0.62rem] text-faint">只答站里写过的事</span>
               </div>
               <div className="flex items-center gap-1.5">
+                {minimized && (
+                  <button
+                    type="button"
+                    onClick={() => setMin(false)}
+                    className="hidden rounded-[2px] border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem] text-muted transition-colors hover:border-accent hover:text-accent sm:inline-block"
+                  >
+                    显示角色
+                  </button>
+                )}
                 <Link
                   href="/ask"
                   className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem] text-muted transition-colors hover:border-accent hover:text-accent"
@@ -281,7 +322,7 @@ export function Companion() {
         )}
 
         {/* 气泡 */}
-        {!open && peek && (
+        {!minimized && !open && peek && (
           <button
             type="button"
             onClick={toggle}
@@ -295,32 +336,55 @@ export function Companion() {
           </button>
         )}
 
-        <div className="pointer-events-auto relative flex items-end">
+        {/* 收起态：移动端默认或桌面端主动隐藏角色后，只占右下角一行小按钮，完全不挡正文 */}
+        {minimized ? (
           <button
             type="button"
             onClick={toggle}
             aria-expanded={open}
             aria-controls="companion-panel"
-            aria-label={open ? '收起站内问答' : '站内助手 Hiyori，打开提问面板'}
-            className="group relative flex h-[196px] w-[164px] items-end justify-center sm:h-[232px] sm:w-[194px]"
+            className="pointer-events-auto inline-flex items-center gap-1.5 rounded-[3px] border border-line-strong bg-surface px-3 py-1.5 text-[0.76rem] font-medium text-ink shadow-sm transition-colors hover:border-accent hover:text-accent"
           >
-            <span
-              aria-hidden
-              className="absolute bottom-1 h-3 w-20 rounded-full bg-ink/10 blur-[7px]"
-            />
-            {/* 出场粒子：垫在角色下面，角色就位后自动淡出并停止 */}
-            <RevealParticles active={!figureReady} />
-            <Live2DCharacter
-              look={COMPANION_LOOK}
-              mood={mood}
-              onVisible={() => setFigureReady(true)}
-              className={cn(
-                'relative h-full w-full transition-transform duration-300',
-                'group-hover:-translate-y-0.5',
-              )}
-            />
+            <SearchIcon size={13} />
+            <span>{open ? '收起问答' : '站内助手'}</span>
           </button>
-        </div>
+        ) : (
+          <div className="group/figure pointer-events-auto relative flex items-end">
+            <button
+              type="button"
+              onClick={() => setMin(true)}
+              aria-label="暂时收起悬浮角色"
+              title="暂时收起角色"
+              className="absolute right-2 top-3 z-10 flex h-5 w-5 items-center justify-center rounded-[2px] border border-line bg-surface/90 font-mono text-[0.65rem] text-faint opacity-0 transition-opacity hover:border-accent hover:text-accent focus-visible:opacity-100 group-hover/figure:opacity-100"
+            >
+              ×
+            </button>
+            <button
+              type="button"
+              onClick={toggle}
+              aria-expanded={open}
+              aria-controls="companion-panel"
+              aria-label={open ? '收起站内问答' : '站内助手 Hiyori，打开提问面板'}
+              className="group relative flex h-[196px] w-[164px] items-end justify-center sm:h-[232px] sm:w-[194px]"
+            >
+              <span
+                aria-hidden
+                className="absolute bottom-1 h-3 w-20 rounded-full bg-ink/10 blur-[7px]"
+              />
+              {/* 出场粒子：垫在角色下面，角色就位后自动淡出并停止 */}
+              <RevealParticles active={!figureReady} />
+              <Live2DCharacter
+                look={COMPANION_LOOK}
+                mood={mood}
+                onVisible={() => setFigureReady(true)}
+                className={cn(
+                  'relative h-full w-full transition-transform duration-300',
+                  'group-hover:-translate-y-0.5',
+                )}
+              />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

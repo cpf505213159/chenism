@@ -9,6 +9,12 @@
   "email": "cpf000002@163.com",
   "location": "中国 · 杭州",
   "available": "开放数据分析师岗位机会 · 杭州 / 远程",
+  "specs": [
+    { "label": "所在地", "value": "中国 · 杭州" },
+    { "label": "工作经验", "value": "3 年+ 全职 · 客服体验 → 电商增长" },
+    { "label": "关注方向", "value": "用户增长、商品经营与大促复盘" },
+    { "label": "分析习惯", "value": "结论必须能说清口径与统计方法" }
+  ],
   "socials": [
     { "label": "GitHub", "href": "https://github.com/cpf505213159", "icon": "github" },
     { "label": "邮箱", "href": "mailto:cpf000002@163.com", "icon": "mail" },

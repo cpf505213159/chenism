@@ -300,6 +300,24 @@
     border-top: 1px solid var(--line);
     margin: 2.5em 0;
   }
+  .prose-site img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.75em;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #ffffff;
+    padding: 0.75rem;
+  }
+  .prose-site p:has(> img) + p > em:only-child {
+    display: block;
+    margin-top: -0.65em;
+    font-style: normal;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--faint);
+  }
   .prose-site table {
     width: 100%;
     border-collapse: collapse;

@@ -5,8 +5,8 @@ repoUrl: https://github.com/cpf505213159/ab-experiment
 summary: 建立实验准入与统计规范，实验周期从 21 天降到 9 天，季度假阳性从 3 起降到 0，实验吞吐提升 60%。
 role: 分析负责人（制定规范）
 period:
-  start: 2025-03
-  end: 2025-10
+  start: 2025-11
+  end: 2026-05
 team: 2 分析师 + 1 后端 + 6 个实验方
 company: 某电商平台
 stack: [Python, SQL, 统计, scikit-learn, Power BI]
@@ -17,12 +17,12 @@ metrics:
   - label: 单次实验周期
     baseline: 21 天
     value: 9 天
-    method: 实验登记表：从分流到出结论的日历天数，2025-02 与 2025-09 均值
+    method: 实验登记表：从分流到出结论的日历天数，2025-10 与 2026-04 均值
     direction: down
   - label: 季度假阳性
     baseline: 3 起
     value: 0 起
-    method: 事后复盘认定"上线后无效果或负向"的实验数，2025 Q1 与 Q3
+    method: 事后复盘认定"上线后无效果或负向"的实验数，2025 Q4 与 2026 Q2
     direction: down
   - label: 实验吞吐（季度）
     baseline: 8 个

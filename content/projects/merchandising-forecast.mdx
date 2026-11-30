@@ -5,8 +5,8 @@ repoUrl: https://github.com/cpf505213159/merchandising-forecast
 summary: 用 ABC×动销频率把 SKU 分成九宫格，四种方法逐 SKU 选参回测：间歇群 MASE 从 0.869 降到 0.831；同样的代码在真实公开数据上复跑结论反转，说明方法必须回测后再选。
 role: 独立负责（分层口径、预测建模、补货参数）
 period:
-  start: 2025-04
-  end: 2025-09
+  start: 2026-03
+  end: 2026-08
 team: 1 分析师（我）+ 1 类目运营 + 0.5 供应链
 company: 某电商平台
 stack:
@@ -100,6 +100,14 @@ updatedAt: '2026-11-23'
 - 补货：95% 服务水平下安全库存占库存金额 **58.0%**；服务水平提到 99%，缺货率降 4 个点、
   库存要多压 **13.2%**。
 - 交付物不是一份报告，而是一张"SKU 九宫格 + 补货参数 + 服务水平曲线"的表，类目运营可以直接照着录。
+
+![SKU 销售额累计占比帕累托曲线（A 类 6% SKU 贡献 70% 销售额）](/images/projects/merchandising-forecast/abc-pareto.png)
+
+*图 1：SKU 销售额帕累托分布——前 6% 的 A 类 SKU 贡献约 70% 销售额，前 20% 贡献 90%。*
+
+![连续需求群与间歇需求群上四种预测方法的 WAPE 误差对比](/images/projects/merchandising-forecast/forecast-compare.png)
+
+*图 2：按动销形态分群后的四种方法回测误差对比——连续需求群各方法接近，间歇需求群需专门方法与逐 SKU 选参。*
 
 ## 复盘
 
