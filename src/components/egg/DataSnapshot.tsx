@@ -23,8 +23,8 @@ export function DataSnapshot({ stats }: { stats: SiteStats }) {
 
     console.log(
       `%c 数据快照 %c 按 Shift + D 打开\n\n${bars}\n\n 样本量 n=${stats.projects}，置信区间就不算了。`,
-      'background:#1e4fd6;color:#fff;padding:2px 6px;border-radius:3px',
-      'color:#64748b',
+      'background:#0d7680;color:#fffdf9;padding:2px 6px;border-radius:2px',
+      'color:#787066',
     );
 
     const onKey = (event: KeyboardEvent) => {

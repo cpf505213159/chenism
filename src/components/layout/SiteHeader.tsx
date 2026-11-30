@@ -6,34 +6,21 @@ import { getAiMode } from '@/lib/ai/guard';
 
 export function SiteHeader() {
   return (
-    // 用不透明白底而不是 backdrop-blur：滚动时模糊滤镜每帧都要重算整块背景，
-    // 是低端机上最容易被感知到的卡顿来源之一。
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-surface shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
+    // 纸面底色直铺，不做 backdrop-blur（避免低端机滚动重绘卡顿），也去掉多余图标
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-bg">
       <Container className="flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-center gap-2.5 whitespace-nowrap">
-          <span
-            aria-hidden
-            className="flex h-7 w-7 items-center justify-center rounded-lg bg-ink text-white shadow-2xs transition-transform duration-200 group-hover:scale-[1.04]"
-          >
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none">
-              <rect x="2.5" y="11" width="3.5" height="6.5" rx="1" fill="#93c5fd" />
-              <rect x="8.25" y="7" width="3.5" height="10.5" rx="1" fill="#3b82f6" />
-              <rect x="14" y="2.5" width="3.5" height="15" rx="1" fill="#2dd4bf" />
-            </svg>
+        <Link href="/" className="group flex items-baseline gap-2.5 whitespace-nowrap">
+          <span className="font-editorial text-[1.1rem] font-semibold tracking-[-0.01em] text-ink">
+            {site.name}
           </span>
-          <span className="flex items-baseline gap-2">
-            <span className="text-[0.95rem] font-semibold tracking-[-0.025em] text-ink">
-              {site.name}
-            </span>
-            <span className="hidden font-mono text-[0.68rem] tracking-wide text-faint transition-colors group-hover:text-accent sm:inline">
-              / {site.handle}
-            </span>
+          <span className="hidden font-mono text-[0.68rem] tracking-[0.06em] text-faint transition-colors group-hover:text-accent sm:inline">
+            / {site.handle}
           </span>
         </Link>
 
-        <div className="flex items-center gap-1">
+        <nav aria-label="主导航">
           <NavLinks items={getAiMode() === 'off' ? nav.filter((i) => i.href !== '/ask') : nav} />
-        </div>
+        </nav>
       </Container>
     </header>
   );

@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 /*
- * 配色系统：清瓷冷白 + 深岩墨 + 精研钴蓝 + 分析松石绿。
+ * 方案 A：数据新闻刊物风（FT × The Pudding）
  *
- * 为数据分析师个人站重新校准的三层视觉体系：
- * 1. 画布（#f6f8fb）与纯白卡片（#ffffff）拉开清透的冷白明度差，配合极浅冷灰投影自然浮起；
- * 2. 文字三级深岩灰（~17.5:1 / ~7.4:1 / ~4.7:1），全部满足 WCAG AA，阅读通透不发灰；
- * 3. 主强调色精研钴蓝（#1e4fd6，对比度 ~6.7:1）配松石绿（#0f766e，用于正向/下降改善指标），
- *    与图表可视化及右下角看板娘 Hiyori 的藏青/蓝丝带视觉自然统一。
+ * 灵感来自《金融时报》新闻纸与数据新闻专刊：
+ * - 画布采用柔和的米白新闻纸（#fbf7f0），搭配极浅纸面（#fffdf9）与暖羊皮纸底（#f2ebe0）；
+ * - 正文使用铅印深炭墨（#1c1917），辅以石褐次级字（#57534e）与档案灰（#787066），全层级满足 WCAG AA；
+ * - 唯一主强调色为刊物深青（#0d7680），辅以克制的印泥红褐（#9a3b2c）仅用于图表双序列对比；
+ * - 零渐变、零光晕、零厚重投影，层次全靠衬线/无衬线字型反差、1px 细线与留白建立。
  */
 :root {
-  --bg: #f6f8fb;
-  --surface: #ffffff;
-  --surface-2: #eef2f7;
-  --text: #0f172a;
-  --muted: #475569;
-  --faint: #64748b;
-  --line: #e2e8f0;
-  --line-strong: #cbd5e1;
-  --accent: #1e4fd6;
-  --accent-hover: #173fb2;
-  --accent-soft: #eff5ff;
-  --accent-border: #c7d9fc;
-  --ok: #0f766e;
-  --ok-soft: #edfbf8;
-  --ok-border: #bae6dd;
-  --warn: #b45309;
+  --bg: #fbf7f0;
+  --surface: #fffdf9;
+  --surface-2: #f2ebe0;
+  --text: #1c1917;
+  --muted: #57534e;
+  --faint: #787066;
+  --line: #e4dbcd;
+  --line-strong: #c8bcae;
+  --accent: #0d7680;
+  --accent-hover: #095b63;
+  --accent-soft: #eaf3f3;
+  --accent-border: #bdd9db;
+  --clay: #9a3b2c;
+  --ok: #2a6b52;
+  --ok-soft: #edf4f0;
+  --ok-border: #c3d9cd;
 }
 
 @theme inline {
@@ -41,11 +41,14 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-soft: var(--accent-soft);
   --color-accent-border: var(--accent-border);
+  --color-clay: var(--clay);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-ok-border: var(--ok-border);
-  --color-warn: var(--warn);
 
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia,
+    "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC",
+    "Songti SC", "STZhongsong", "STSong", serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono",
@@ -67,7 +70,7 @@
     color: var(--text);
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.72;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     font-feature-settings: "tnum" on, "lnum" on;
@@ -75,23 +78,22 @@
 
   ::selection {
     background: var(--accent);
-    color: #fff;
+    color: #fffdf9;
   }
 
   :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 3px;
+    border-radius: 2px;
   }
 
   h1, h2, h3, h4 {
     text-wrap: balance;
-    letter-spacing: -0.02em;
   }
 
   a {
     text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -105,6 +107,10 @@
 }
 
 @layer components {
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
   .kicker {
     font-family: var(--font-mono);
     font-size: 0.68rem;
@@ -116,32 +122,21 @@
   }
 
   .display {
-    /* 更大 + 略紧的字距，让标题和正文拉开明确的层级差；
-       中文不宜收得太狠，-0.036em 是不会粘连的临界附近 */
-    font-size: clamp(2.4rem, 5.6vw, 3.85rem);
-    line-height: 1.06;
-    letter-spacing: -0.036em;
-    font-weight: 700;
+    font-family: var(--font-serif);
+    font-size: clamp(2.45rem, 5.4vw, 3.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 600;
   }
 
   .hairline {
     border-top: 1px solid var(--line);
   }
 
-  /* 轻工程图纸网格背景：纯 CSS 零图片、零 JS，只在头部做极克制的视觉氛围 */
-  .bg-hero-canvas {
-    background-color: var(--surface);
-    background-image:
-      radial-gradient(64% 85% at 88% -8%, rgba(30, 79, 214, 0.09), transparent 70%),
-      radial-gradient(48% 70% at 8% 105%, rgba(15, 118, 110, 0.07), transparent 68%),
-      radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 22px 22px;
-  }
-
-  .bg-subtle-glow {
-    background-image:
-      radial-gradient(60% 90% at 92% 0%, rgba(30, 79, 214, 0.065), transparent 72%),
-      radial-gradient(45% 80% at 6% 100%, rgba(15, 118, 110, 0.05), transparent 70%);
+  /* 刊物双线头：粗墨线 + 细纸线，替代廉价的彩色渐变条 */
+  .editorial-rule {
+    border-top: 2px solid var(--text);
+    padding-top: 1.25rem;
   }
 
   .link-underline {
@@ -155,50 +150,32 @@
     color: var(--accent);
   }
 
-  .card-surface {
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 4px 12px -4px rgba(15, 23, 42, 0.03);
-  }
-
-  .card-hover {
-    /* 静态极淡双层投影：卡片自然从冷白纸面浮起，悬停带微钴蓝光晕 */
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 4px 12px -4px rgba(15, 23, 42, 0.03);
+  /* 刊物图版卡片：无漂浮大阴影，仅靠 1px 细线与极轻的纸面色差 */
+  .plate-hover {
     transition:
-      transform 240ms cubic-bezier(0.22, 0.7, 0.28, 1),
-      border-color 240ms ease,
-      box-shadow 240ms ease,
-      background-color 240ms ease;
+      border-color 200ms ease,
+      background-color 200ms ease,
+      transform 220ms cubic-bezier(0.22, 0.7, 0.28, 1);
   }
-  .card-hover:hover {
-    transform: translateY(-3px);
-    border-color: var(--accent-border);
-    box-shadow:
-      0 16px 32px -14px rgba(15, 23, 42, 0.13),
-      0 4px 14px -4px rgba(30, 79, 214, 0.09);
+  .plate-hover:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
   }
 
-  /* 主按钮与次按钮：全站统一质感 */
+  /* 按钮：纯平油墨质感，无投影、无发光 */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.5rem;
-    background-color: var(--accent);
-    color: #ffffff;
+    border-radius: 3px;
+    background-color: var(--text);
+    color: var(--bg);
     font-weight: 500;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 6px 16px -6px rgba(30, 79, 214, 0.45);
-    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    transition: background-color 160ms ease;
   }
   .btn-primary:hover {
-    background-color: var(--accent-hover);
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.1), 0 10px 22px -8px rgba(30, 79, 214, 0.55);
-  }
-  .btn-primary:active {
-    transform: translateY(0.5px);
+    background-color: var(--accent);
   }
 
   .btn-secondary {
@@ -206,43 +183,44 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: 0.5rem;
+    border-radius: 3px;
     border: 1px solid var(--line-strong);
-    background-color: var(--surface);
+    background-color: transparent;
     color: var(--text);
     font-weight: 500;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
   }
   .btn-secondary:hover {
-    border-color: var(--accent-border);
-    background-color: var(--accent-soft);
+    border-color: var(--accent);
     color: var(--accent);
+    background-color: var(--surface);
   }
 
-  /* MDX 正文 */
+  /* MDX 正文：杂志长文排版 */
   .prose-site {
     font-size: 1.03125rem;
-    line-height: 1.8;
-    color: color-mix(in oklab, var(--text) 90%, transparent);
+    line-height: 1.85;
+    color: color-mix(in oklab, var(--text) 92%, transparent);
   }
-  .prose-site > * + * { margin-top: 1.15em; }
+  .prose-site > * + * { margin-top: 1.2em; }
   .prose-site h2 {
-    margin-top: 2.6em;
+    font-family: var(--font-serif);
+    margin-top: 2.7em;
     margin-bottom: 0.75em;
     padding-bottom: 0.4em;
     border-bottom: 1px solid var(--line);
-    font-size: 1.35rem;
-    font-weight: 650;
-    letter-spacing: -0.022em;
+    font-size: 1.45rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
     color: var(--text);
     scroll-margin-top: 96px;
   }
   .prose-site h3 {
-    margin-top: 1.9em;
+    font-family: var(--font-serif);
+    margin-top: 2em;
     margin-bottom: 0.5em;
-    font-size: 1.0625rem;
-    font-weight: 640;
+    font-size: 1.125rem;
+    font-weight: 600;
     color: var(--text);
     scroll-margin-top: 96px;
   }
@@ -253,8 +231,8 @@
     color: var(--accent);
     text-decoration: underline;
     text-decoration-color: var(--accent-border);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     transition: color 150ms ease, text-decoration-color 150ms ease;
   }
   .prose-site a:hover {
@@ -273,12 +251,10 @@
     content: "";
     position: absolute;
     left: 0;
-    top: 0.72em;
+    top: 0.78em;
     width: 6px;
-    height: 1.5px;
-    border-radius: 1px;
+    height: 1px;
     background: var(--accent);
-    opacity: 0.55;
   }
   .prose-site ol { list-style: decimal; }
   .prose-site ol > li::marker {
@@ -287,10 +263,9 @@
     color: var(--accent);
   }
   .prose-site blockquote {
-    border-left: 3px solid var(--accent);
-    background: var(--accent-soft);
-    border-radius: 0 0.5rem 0.5rem 0;
-    padding: 0.75em 1.15em;
+    border-left: 2px solid var(--accent);
+    background: var(--surface-2);
+    padding: 0.75em 1.2em;
     color: var(--muted);
     font-size: 0.96em;
   }
@@ -300,19 +275,18 @@
     background: var(--surface-2);
     border: 1px solid var(--line);
     color: var(--text);
-    padding: 0.12em 0.42em;
-    border-radius: 4px;
+    padding: 0.1em 0.38em;
+    border-radius: 2px;
   }
   .prose-site pre {
-    background: #0f172a;
-    color: #e2e8f0;
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    border-radius: 0.625rem;
+    background: #23201d;
+    color: #efe9df;
+    border: 1px solid #35302a;
+    border-radius: 3px;
     padding: 1.05em 1.25em;
     overflow-x: auto;
     font-size: 0.84rem;
     line-height: 1.68;
-    box-shadow: 0 4px 14px -6px rgba(15, 23, 42, 0.25);
   }
   .prose-site pre code {
     background: none;
@@ -324,7 +298,7 @@
   .prose-site hr {
     border: 0;
     border-top: 1px solid var(--line);
-    margin: 2.4em 0;
+    margin: 2.5em 0;
   }
   .prose-site table {
     width: 100%;
@@ -332,9 +306,8 @@
     font-size: 0.915rem;
     display: block;
     overflow-x: auto;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
+    border-top: 2px solid var(--text);
+    border-bottom: 1px solid var(--line-strong);
   }
   .prose-site th, .prose-site td {
     border-bottom: 1px solid var(--line);
@@ -348,7 +321,7 @@
   .prose-site th {
     background: var(--surface-2);
     font-family: var(--font-mono);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
@@ -395,16 +368,15 @@
   /* 打印：简历页 */
   @media print {
     :root {
-      --bg: #fff; --surface: #fff; --surface-2: #f8fafc;
+      --bg: #fff; --surface: #fff; --surface-2: #f7f5f0;
       --text: #000; --muted: #333; --faint: #555;
-      --line: #d4d4d8; --line-strong: #999; --accent: #000; --accent-soft: #fff;
-      --accent-border: #ccc; --ok: #000; --ok-soft: #fff; --ok-border: #ccc;
+      --line: #d4d0c8; --line-strong: #999; --accent: #000; --accent-soft: #fff;
+      --accent-border: #ccc; --clay: #000; --ok: #000; --ok-soft: #fff; --ok-border: #ccc;
     }
     .no-print { display: none !important; }
     body { font-size: 10.5pt; line-height: 1.5; background: #fff !important; }
     a { text-decoration: none; color: inherit; }
     .print-page { break-inside: avoid; }
-    .card-surface, .card-hover { box-shadow: none !important; }
     @page { margin: 14mm 15mm; size: A4; }
   }
 }

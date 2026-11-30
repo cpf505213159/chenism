@@ -7,7 +7,7 @@ export function PrintButton({ label = '打印 / 存为 PDF' }: { label?: string 
     <button
       type="button"
       onClick={() => window.print()}
-      className="btn-primary px-3.5 py-2 text-[0.8125rem]"
+      className="btn-secondary px-3.5 py-1.5 text-[0.8125rem]"
     >
       <PrintIcon size={14} />
       {label}

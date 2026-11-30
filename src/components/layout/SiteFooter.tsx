@@ -13,32 +13,18 @@ export function SiteFooter() {
   const github = getSocial('github');
 
   return (
-    <footer className="no-print mt-10 border-t border-line bg-surface">
+    <footer className="no-print mt-12 border-t border-line-strong bg-surface-2/45">
       <Container className="py-12">
         <div className="grid gap-10 sm:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2">
-              <span
-                aria-hidden
-                className="flex h-6 w-6 items-center justify-center rounded-md bg-ink text-white"
-              >
-                <svg width="12" height="12" viewBox="0 0 20 20" fill="none">
-                  <rect x="2.5" y="11" width="3.5" height="6.5" rx="1" fill="#93c5fd" />
-                  <rect x="8.25" y="7" width="3.5" height="10.5" rx="1" fill="#3b82f6" />
-                  <rect x="14" y="2.5" width="3.5" height="15" rx="1" fill="#2dd4bf" />
-                </svg>
-              </span>
-              <p className="text-[0.95rem] font-semibold tracking-[-0.02em] text-ink">
-                {site.name}
-              </p>
-            </div>
-            <p className="mt-2 max-w-[36ch] text-[0.85rem] leading-relaxed text-muted">
+            <p className="font-editorial text-[1.05rem] font-semibold text-ink">{site.name}</p>
+            <p className="mt-1.5 max-w-[36ch] text-[0.85rem] leading-relaxed text-muted">
               {site.role} · {site.location}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8rem]">
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-2.5 py-1.5 text-[0.78rem] text-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+                className="inline-flex items-center gap-1.5 text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
               >
                 <MailIcon size={13} />
                 {site.email}
@@ -48,7 +34,7 @@ export function SiteFooter() {
                   href={socialHref(github)}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-line bg-bg px-2.5 py-1.5 text-[0.78rem] text-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+                  className="inline-flex items-center gap-1.5 text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                 >
                   <GithubIcon size={13} />
                   {github.label}
@@ -58,8 +44,8 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="页脚导航">
-            <p className="kicker mb-3">浏览</p>
-            <ul className="space-y-2 text-[0.85rem]">
+            <p className="kicker mb-3">栏目</p>
+            <ul className="space-y-2 text-[0.84rem]">
               {(getAiMode() === 'off' ? site.nav.filter((i) => i.href !== '/ask') : site.nav).map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-muted transition-colors hover:text-accent">
@@ -71,8 +57,8 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <p className="kicker mb-3">订阅与导出</p>
-            <ul className="space-y-2 text-[0.85rem]">
+            <p className="kicker mb-3">归档与订阅</p>
+            <ul className="space-y-2 text-[0.84rem]">
               <li>
                 <a href="/resume.pdf" className="text-muted transition-colors hover:text-accent">
                   简历 PDF

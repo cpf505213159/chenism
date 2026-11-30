@@ -72,7 +72,7 @@ export function AskPanel() {
       >
         <div className="relative flex-1">
           <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-faint">
-            <SearchIcon size={16} />
+            <SearchIcon size={15} />
           </span>
           <input
             value={query}
@@ -80,7 +80,7 @@ export function AskPanel() {
             maxLength={120}
             placeholder="问这个站里写了什么，例如：哪个项目用到了时间序列"
             aria-label="站内问题"
-            className="card-surface w-full rounded-lg border border-line-strong bg-surface py-3 pl-10 pr-3.5 text-[0.92rem] text-ink placeholder:text-faint transition-all focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/15"
+            className="w-full rounded-[3px] border border-line-strong bg-surface py-3 pl-10 pr-3.5 text-[0.92rem] text-ink placeholder:text-faint transition-colors focus:border-accent focus:outline-none"
           />
         </div>
         <button
@@ -88,12 +88,12 @@ export function AskPanel() {
           disabled={state === 'loading' || query.trim().length < 2}
           className="btn-primary px-6 py-3 text-[0.875rem] disabled:opacity-40"
         >
-          {state === 'loading' ? '检索中…' : '提问'}
+          {state === 'loading' ? '检索中…' : '检索'}
         </button>
       </form>
 
-      <div className="mt-4 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 font-mono text-[0.66rem] uppercase tracking-widest text-faint">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span className="mr-1 font-mono text-[0.68rem] uppercase tracking-widest text-faint">
           试试
         </span>
         {EXAMPLES.map((q) => (
@@ -101,7 +101,7 @@ export function AskPanel() {
             key={q}
             type="button"
             onClick={() => void ask(q)}
-            className="rounded-full border border-line bg-surface px-3 py-1 text-[0.74rem] text-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+            className="rounded-[2px] border border-line bg-surface px-2.5 py-1 text-[0.74rem] text-muted transition-colors hover:border-accent hover:text-accent"
           >
             {q}
           </button>
@@ -115,7 +115,7 @@ export function AskPanel() {
             {[0, 1, 2].map((i) => (
               <li
                 key={i}
-                className="h-[108px] animate-pulse rounded-xl border border-line bg-surface"
+                className="h-[104px] animate-pulse rounded-[3px] border border-line bg-surface-2"
                 style={{ animationDelay: `${i * 80}ms` }}
               />
             ))}
@@ -124,15 +124,15 @@ export function AskPanel() {
 
         {state === 'done' && result?.ok && result.citations && result.citations.length > 0 && (
           <div>
-            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-ok-border bg-ok-soft px-3 py-0.5 font-mono text-[0.68rem] font-medium text-ok">
+            <p className="mb-4 font-mono text-[0.7rem] tracking-wide text-accent">
               站内命中 {result.citations.length} 处 · {result.latencyMs ?? 0}ms · 原文直出
             </p>
 
             {/* 可选 AI 小结：原文先显示，这段异步到达后才叠加；失败或超时则静默收起 */}
             {result.enhance && summaryState !== 'failed' && summaryState !== 'idle' && (
-              <div className="mb-4 rounded-xl border border-accent-border bg-accent-soft/65 p-4">
-                <p className="mb-1.5 font-mono text-[0.66rem] font-medium uppercase tracking-widest text-accent">
-                  AI 速读小结 · 基于以下原文
+              <div className="mb-5 border-l-2 border-accent bg-surface-2/80 px-4 py-3.5">
+                <p className="mb-1.5 font-mono text-[0.66rem] uppercase tracking-widest text-accent">
+                  速读小结 · 仅基于以下原文
                 </p>
                 {summary ? (
                   <p className="text-[0.88rem] leading-relaxed text-ink">{summary}</p>
@@ -147,23 +147,22 @@ export function AskPanel() {
               </div>
             )}
 
-            <ul className="space-y-3.5">
+            <ul className="divide-y divide-line border-y border-line">
               {result.citations.map((c, i) => (
-                <li
-                  key={`${c.slug}-${c.heading}-${i}`}
-                  className="card-surface rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent-border"
-                >
-                  <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="rounded bg-accent-soft px-1.5 py-0.5 font-mono text-[0.66rem] font-semibold text-accent">
-                      {String(i + 1).padStart(2, '0')}
+                <li key={`${c.slug}-${c.heading}-${i}`} className="py-5">
+                  <div className="mb-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <span className="font-mono text-[0.7rem] font-semibold text-accent">
+                      [{String(i + 1).padStart(2, '0')}]
                     </span>
-                    <span className="text-[0.94rem] font-semibold text-ink">{c.title}</span>
-                    <span className="text-[0.74rem] text-faint">· {c.heading}</span>
+                    <span className="font-editorial text-[1rem] font-semibold text-ink">
+                      {c.title}
+                    </span>
+                    <span className="text-[0.76rem] text-faint">· {c.heading}</span>
                   </div>
-                  <p className="text-[0.875rem] leading-relaxed text-muted">{c.quote}</p>
+                  <p className="text-[0.88rem] leading-[1.78] text-muted">{c.quote}</p>
                   <Link
                     href={c.url}
-                    className="mt-3 inline-flex items-center gap-1 font-mono text-[0.74rem] font-medium text-accent underline decoration-accent-border underline-offset-4 hover:decoration-accent"
+                    className="mt-2.5 inline-flex items-center gap-1 font-mono text-[0.74rem] text-accent underline decoration-accent-border underline-offset-4 hover:decoration-accent"
                   >
                     查看原文
                     <ArrowUpRight size={11} />
@@ -173,15 +172,15 @@ export function AskPanel() {
             </ul>
             <p className="mt-4 text-[0.76rem] leading-relaxed text-faint">
               以上为站内原文摘录，检索直出、可逐条核对。{result.enhance && summaryState === 'done'
-                ? '上方的 AI 小结是附加的速读辅助，来源仍限于这些原文。'
+                ? '上方的速读小结是附加辅助，来源仍限于这些原文。'
                 : '未经任何模型改写，这也是它不会胡说的原因——代价是不替你做总结。'}
             </p>
           </div>
         )}
 
         {state === 'done' && result && (!result.ok || (result.citations?.length ?? 0) === 0) && (
-          <div className="rounded-xl border border-dashed border-line-strong bg-surface p-6">
-            <p className="text-[0.95rem] font-semibold text-ink">
+          <div className="border-y border-dashed border-line-strong py-6">
+            <p className="font-editorial text-[1rem] font-semibold text-ink">
               {result.reason === 'rate_limited' ? '先歇一下' : '站内没有找到相关内容'}
             </p>
             <p className="mt-1.5 text-[0.86rem] leading-relaxed text-muted">
@@ -191,12 +190,12 @@ export function AskPanel() {
             {result.projects && result.projects.length > 0 && (
               <div className="mt-4 border-t border-line pt-4">
                 <p className="kicker mb-2.5">现有项目</p>
-                <ul className="flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-x-4 gap-y-2">
                   {result.projects.map((p) => (
                     <li key={p.slug}>
                       <Link
                         href={`/projects/${p.slug}`}
-                        className="inline-block rounded-md border border-line bg-bg px-2.5 py-1 text-[0.8rem] text-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+                        className="text-[0.84rem] text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                       >
                         {p.title}
                       </Link>

@@ -17,7 +17,7 @@ export function NavLinks({
   const pathname = usePathname();
 
   return (
-    <ul className={cn('flex items-center gap-1 overflow-x-auto', className)}>
+    <ul className={cn('flex items-center gap-5 overflow-x-auto sm:gap-7', className)}>
       {items.map((item) => {
         const active =
           item.href === '/' ? pathname === '/' : pathname.startsWith(item.href);
@@ -27,10 +27,10 @@ export function NavLinks({
               href={item.href}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'inline-flex items-center rounded-md px-3 py-1.5 text-[0.8125rem] transition-colors',
+                'relative inline-block py-1.5 text-[0.84rem] transition-colors',
                 active
-                  ? 'bg-accent-soft font-medium text-accent'
-                  : 'text-muted hover:bg-surface-2 hover:text-ink',
+                  ? 'font-medium text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-accent'
+                  : 'text-muted hover:text-ink',
               )}
             >
               {item.label}

@@ -7,9 +7,9 @@ export default function NotFound() {
 
   return (
     <Container size="narrow" className="py-20">
-      <div className="card-surface rounded-2xl border border-line bg-surface p-8 sm:p-10">
-        <p className="kicker mb-3 text-accent">404 · NOT FOUND</p>
-        <h1 className="text-[clamp(1.75rem,4vw,2.35rem)] font-bold tracking-[-0.03em] text-ink">
+      <div className="border-t-2 border-ink pt-6">
+        <p className="kicker mb-3 text-accent">404</p>
+        <h1 className="font-editorial text-[clamp(1.85rem,4vw,2.5rem)] font-semibold tracking-[-0.02em] text-ink">
           这个地址不存在
         </h1>
         <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
@@ -17,7 +17,7 @@ export default function NotFound() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/" className="btn-primary px-4.5 py-2.5 text-[0.875rem]">
+          <Link href="/" className="btn-primary px-5 py-2.5 text-[0.875rem]">
             回到首页
           </Link>
           <Link href="/projects" className="btn-secondary px-4.5 py-2.5 text-[0.875rem]">
@@ -26,14 +26,14 @@ export default function NotFound() {
         </div>
 
         {projects.length > 0 && (
-          <div className="mt-10 border-t border-line pt-6">
+          <div className="mt-12 border-t border-line pt-6">
             <p className="kicker mb-3">或者看看这些</p>
             <ul className="space-y-2.5">
               {projects.map((p) => (
                 <li key={p.slug}>
                   <Link
                     href={`/projects/${p.slug}`}
-                    className="text-[0.9rem] font-medium text-ink underline decoration-accent-border underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+                    className="font-editorial text-[0.95rem] font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
                   >
                     {p.title}
                   </Link>

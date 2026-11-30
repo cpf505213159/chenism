@@ -41,8 +41,8 @@ export default async function OgCardPage({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '72px 80px',
-          background: 'linear-gradient(135deg, #ffffff 0%, #f6f8fb 60%, #edfbf8 100%)',
+          padding: '68px 80px',
+          background: 'var(--bg)',
           borderTop: '8px solid var(--accent)',
           color: 'var(--text)',
         }}
@@ -63,10 +63,18 @@ export default async function OgCardPage({
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div style={{ fontSize: 92, fontWeight: 650, letterSpacing: -4, lineHeight: 1.05 }}>
+          <div
+            style={{
+              fontFamily: 'var(--font-serif)',
+              fontSize: 94,
+              fontWeight: 600,
+              letterSpacing: -2,
+              lineHeight: 1.06,
+            }}
+          >
             {site.name}
           </div>
-          <div style={{ fontSize: 34, color: 'var(--muted)', letterSpacing: -0.5 }}>
+          <div style={{ fontSize: 33, color: 'var(--muted)', lineHeight: 1.45 }}>
             {site.role} · {site.tagline}
           </div>
         </div>
@@ -76,8 +84,8 @@ export default async function OgCardPage({
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
-            borderTop: '1px solid var(--line)',
-            paddingTop: 24,
+            borderTop: '1px solid var(--line-strong)',
+            paddingTop: 22,
             fontSize: 20,
             fontFamily: 'var(--font-mono)',
             color: 'var(--faint)',
@@ -114,8 +122,8 @@ export default async function OgCardPage({
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        padding: '72px 80px',
-        background: 'linear-gradient(135deg, #ffffff 0%, #f6f8fb 60%, #edfbf8 100%)',
+        padding: '68px 80px',
+        background: 'var(--bg)',
         borderTop: '8px solid var(--accent)',
         color: 'var(--text)',
       }}
@@ -127,10 +135,10 @@ export default async function OgCardPage({
             fontSize: 16,
             letterSpacing: 3,
             textTransform: 'uppercase',
-            color: 'var(--faint)',
+            color: 'var(--accent)',
           }}
         >
-          {site.name} / 项目
+          {site.name} / 案例
         </span>
         <span
           style={{
@@ -146,27 +154,29 @@ export default async function OgCardPage({
       <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
         <div
           style={{
+            fontFamily: 'var(--font-serif)',
             fontSize: project.title.length > 12 ? 68 : 82,
-            fontWeight: 650,
-            letterSpacing: -3,
-            lineHeight: 1.1,
+            fontWeight: 600,
+            letterSpacing: -2,
+            lineHeight: 1.12,
           }}
         >
           {project.title}
         </div>
-        <div style={{ fontSize: 32, color: 'var(--muted)', letterSpacing: -0.5, lineHeight: 1.4 }}>
+        <div style={{ fontSize: 31, color: 'var(--muted)', lineHeight: 1.45 }}>
           {tagline}
         </div>
-        <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
+        <div style={{ display: 'flex', gap: 10, marginTop: 4 }}>
           {project.stack.slice(0, 4).map((s) => (
             <span
               key={s}
               style={{
                 fontFamily: 'var(--font-mono)',
                 fontSize: 18,
-                color: 'var(--faint)',
-                border: '1px solid var(--line)',
-                borderRadius: 4,
+                color: 'var(--muted)',
+                border: '1px solid var(--line-strong)',
+                background: 'var(--surface)',
+                borderRadius: 2,
                 padding: '4px 10px',
               }}
             >
@@ -181,8 +191,8 @@ export default async function OgCardPage({
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'flex-end',
-          borderTop: '1px solid var(--line)',
-          paddingTop: 24,
+          borderTop: '1px solid var(--line-strong)',
+          paddingTop: 22,
           fontSize: 20,
           fontFamily: 'var(--font-mono)',
           color: 'var(--faint)',

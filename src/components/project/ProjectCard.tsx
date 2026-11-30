@@ -13,21 +13,12 @@ const STATUS_LABEL: Record<Project['status'], string> = {
 
 export function StatusBadge({ status }: { status: Project['status'] }) {
   return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-[2px] font-mono text-[0.64rem] font-medium tracking-[0.08em]',
-        status === 'shipped'
-          ? 'border-ok-border bg-ok-soft text-ok'
-          : status === 'wip'
-            ? 'border-accent-border bg-accent-soft text-accent'
-            : 'border-line bg-surface-2 text-faint',
-      )}
-    >
+    <span className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] tracking-[0.06em] text-muted">
       <span
         aria-hidden
         className={cn(
           'h-[5px] w-[5px] rounded-full',
-          status === 'shipped' ? 'bg-ok' : status === 'wip' ? 'bg-accent' : 'bg-faint',
+          status === 'shipped' ? 'bg-ok' : status === 'wip' ? 'bg-clay' : 'bg-faint',
         )}
       />
       {STATUS_LABEL[status]}
@@ -53,7 +44,7 @@ export function RepoStatBadges({ project }: { project: Project }) {
         </span>
       )}
       {repo.source === 'snapshot' && (
-        <span className="text-faint/60" title={asOfLabel ?? undefined}>
+        <span className="text-faint/70" title={asOfLabel ?? undefined}>
           · 快照
         </span>
       )}
@@ -76,7 +67,7 @@ export function SourceButtons({
           target="_blank"
           rel="noreferrer noopener"
           className={cn(
-            'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-line-strong bg-surface font-medium text-ink transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent',
+            'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[3px] border border-line-strong bg-surface font-medium text-ink transition-colors hover:border-accent hover:text-accent',
             size === 'small' ? 'px-2.5 py-1 text-[0.75rem]' : 'px-3.5 py-1.5 text-[0.8125rem]',
           )}
           data-event="source-click"
@@ -92,7 +83,7 @@ export function SourceButtons({
           target="_blank"
           rel="noreferrer noopener"
           className={cn(
-            'inline-flex items-center gap-1 rounded-md border border-line bg-bg font-medium text-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent',
+            'inline-flex items-center gap-1 rounded-[3px] border border-line bg-transparent font-medium text-muted transition-colors hover:border-accent hover:text-accent',
             size === 'small' ? 'px-2.5 py-1 text-[0.75rem]' : 'px-3.5 py-1.5 text-[0.8125rem]',
           )}
         >
@@ -117,7 +108,7 @@ export function ProjectCard({
   const maxTags = featured ? 4 : 3;
 
   return (
-    <article className="card-hover group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-surface">
+    <article className="plate-hover group flex h-full flex-col overflow-hidden rounded-[3px] border border-line bg-surface">
       <Link
         href={`/projects/${project.slug}`}
         className="relative block aspect-[16/9] overflow-hidden border-b border-line"
@@ -130,27 +121,22 @@ export function ProjectCard({
             alt={project.cover.alt}
             width={project.cover.width}
             height={project.cover.height}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover"
           />
         ) : (
-          <CoverArt
-            seed={project.slug}
-            title={project.title}
-            index={index}
-            className="transition-transform duration-300 group-hover:scale-[1.03]"
-          />
+          <CoverArt seed={project.slug} title={project.title} index={index} />
         )}
       </Link>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="mb-2.5 flex items-center justify-between gap-2">
           <StatusBadge status={project.status} />
           <span className="font-mono text-[0.68rem] tracking-wide text-faint">
             {formatPeriod(project.period)}
           </span>
         </div>
 
-        <h3 className="text-[1.0625rem] font-semibold leading-snug tracking-[-0.015em] text-ink">
+        <h3 className="font-editorial text-[1.12rem] font-semibold leading-snug text-ink">
           <Link href={`/projects/${project.slug}`} className="transition-colors hover:text-accent">
             {project.title}
           </Link>
@@ -161,12 +147,11 @@ export function ProjectCard({
         </p>
 
         {leadMetric && (
-          <div className="mt-4 rounded-lg border border-accent-border/70 bg-accent-soft/60 px-3 py-2">
+          <div className="mt-4 border-l-2 border-accent pl-3">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
               <span
                 className={cn(
                   'font-semibold tracking-tight text-ink',
-                  // 含中文时改用正文字体，避免等宽中文字面过大
                   /[\u4e00-\u9fa5]/.test(leadMetric.value)
                     ? 'font-sans text-[0.86rem]'
                     : 'font-mono text-[0.95rem]',
@@ -174,23 +159,23 @@ export function ProjectCard({
               >
                 {leadMetric.value}
               </span>
-              <span className="text-[0.72rem] text-muted">{leadMetric.label}</span>
+              <span className="text-[0.73rem] text-faint">{leadMetric.label}</span>
             </div>
           </div>
         )}
 
-        <div className="mb-4 mt-3.5 flex flex-wrap gap-1.5">
+        <div className="mb-4 mt-4 flex flex-wrap gap-1.5">
           {project.stack.slice(0, maxTags).map((s) => (
             <span
               key={s}
-              className="rounded-md border border-line bg-bg px-2 py-[2px] font-mono text-[0.68rem] text-muted"
+              className="rounded-[2px] border border-line bg-bg px-1.5 py-[1px] font-mono text-[0.68rem] text-muted"
             >
               {s}
             </span>
           ))}
         </div>
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line/70 pt-4">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
           <div className="min-w-0 overflow-hidden">
             <RepoStatBadges project={project} />
           </div>

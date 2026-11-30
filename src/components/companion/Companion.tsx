@@ -135,22 +135,22 @@ export function Companion() {
   return (
     <div className="no-print pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-end px-3 pb-[max(12px,env(safe-area-inset-bottom))] sm:right-5 sm:px-0">
       <div className="group/companion flex w-full flex-col items-end gap-2.5 sm:w-auto">
-        {/* 面板 */}
+        {/* 面板：暖纸面 + 1px 细线，与新闻纸主站气质统一 */}
         {open && (
           <section
             id="companion-panel"
             aria-label="站内问答"
-            className="pointer-events-auto w-full overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_22px_54px_-14px_rgba(15,23,42,0.28)] sm:w-[376px]"
+            className="pointer-events-auto w-full overflow-hidden rounded-[4px] border border-line-strong bg-surface shadow-[0_14px_38px_-14px_rgba(28,25,23,0.22)] sm:w-[374px]"
           >
-            <header className="flex items-center justify-between gap-2 border-b border-line bg-bg/70 px-4 py-2.5">
+            <header className="flex items-center justify-between gap-2 border-b border-line bg-surface-2/65 px-4 py-2.5">
               <div className="flex items-baseline gap-2">
-                <span className="text-[0.86rem] font-semibold text-ink">站内助手</span>
+                <span className="font-editorial text-[0.9rem] font-semibold text-ink">站内助手</span>
                 <span className="font-mono text-[0.62rem] text-faint">只答站里写过的事</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Link
                   href="/ask"
-                  className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[0.62rem] text-muted transition-colors hover:border-accent-border hover:text-accent"
+                  className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem] text-muted transition-colors hover:border-accent hover:text-accent"
                 >
                   完整页
                 </Link>
@@ -161,7 +161,7 @@ export function Companion() {
                     setMood('idle');
                   }}
                   aria-label="关闭问答面板"
-                  className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[0.62rem] text-muted transition-colors hover:text-ink"
+                  className="rounded-[2px] border border-line bg-surface px-1.5 py-0.5 font-mono text-[0.62rem] text-muted transition-colors hover:text-ink"
                 >
                   ESC
                 </button>
@@ -183,7 +183,7 @@ export function Companion() {
                         key={q}
                         type="button"
                         onClick={() => void ask(q)}
-                        className="rounded-full border border-line bg-bg px-2.5 py-1 text-[0.7rem] text-muted transition-colors hover:border-accent-border hover:bg-accent-soft hover:text-accent"
+                        className="rounded-[2px] border border-line bg-bg px-2 py-0.5 text-[0.7rem] text-muted transition-colors hover:border-accent hover:text-accent"
                       >
                         {q}
                       </button>
@@ -195,7 +195,7 @@ export function Companion() {
               {entries.map((entry, i) =>
                 entry.role === 'user' ? (
                   <div key={i} className="flex justify-end">
-                    <p className="max-w-[85%] rounded-xl rounded-br-sm bg-accent px-3 py-1.5 text-[0.78rem] leading-relaxed text-white shadow-2xs">
+                    <p className="max-w-[85%] rounded-[3px] bg-ink px-3 py-1.5 text-[0.78rem] leading-relaxed text-bg">
                       {entry.text}
                     </p>
                   </div>
@@ -206,13 +206,15 @@ export function Companion() {
                         <Link
                           key={`${c.slug}-${j}`}
                           href={c.url}
-                          className="block rounded-lg border border-line bg-bg/70 px-3 py-2 transition-colors hover:border-accent-border hover:bg-accent-soft/45"
+                          className="block rounded-[3px] border border-line bg-bg/85 px-3 py-2 transition-colors hover:border-accent"
                         >
                           <div className="mb-1 flex flex-wrap items-baseline gap-x-1.5">
                             <span className="font-mono text-[0.6rem] font-semibold text-accent">
                               [{j + 1}]
                             </span>
-                            <span className="text-[0.76rem] font-semibold text-ink">{c.title}</span>
+                            <span className="font-editorial text-[0.8rem] font-semibold text-ink">
+                              {c.title}
+                            </span>
                             <span className="text-[0.62rem] text-faint">· {c.heading}</span>
                           </div>
                           <p className="line-clamp-3 text-[0.74rem] leading-relaxed text-muted">
@@ -221,7 +223,7 @@ export function Companion() {
                         </Link>
                       ))
                     ) : (
-                      <div className="rounded-lg border border-dashed border-line-strong bg-bg/50 px-3 py-2">
+                      <div className="border-l-2 border-line-strong bg-bg/60 px-3 py-2">
                         <p className="text-[0.76rem] font-medium text-ink">
                           {entry.reason === 'rate_limited'
                             ? '问得有点快，歇一会儿'
@@ -270,7 +272,7 @@ export function Companion() {
               <button
                 type="submit"
                 disabled={busy || input.trim().length < 2}
-                className="rounded-md bg-accent px-3 py-1 text-[0.72rem] font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-35"
+                className="rounded-[2px] bg-ink px-3 py-1 text-[0.72rem] font-medium text-bg transition-colors hover:bg-accent disabled:opacity-35"
               >
                 问
               </button>
@@ -283,12 +285,12 @@ export function Companion() {
           <button
             type="button"
             onClick={toggle}
-            className="pointer-events-auto relative max-w-[184px] rounded-xl rounded-br-sm border border-accent-border bg-surface px-3 py-2 text-left text-[0.74rem] font-medium leading-snug text-ink shadow-md transition-colors hover:border-accent sm:max-w-[220px]"
+            className="pointer-events-auto relative max-w-[184px] rounded-[3px] border border-line-strong bg-surface px-3 py-1.5 text-left text-[0.74rem] leading-snug text-ink shadow-sm transition-colors hover:border-accent sm:max-w-[220px]"
           >
             有什么想问的？点我聊聊
             <span
               aria-hidden
-              className="absolute -bottom-1 right-4 h-2 w-2 rotate-45 border-b border-r border-accent-border bg-surface"
+              className="absolute -bottom-1 right-4 h-2 w-2 rotate-45 border-b border-r border-line-strong bg-surface"
             />
           </button>
         )}
