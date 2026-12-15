@@ -17,6 +17,8 @@ export type SiteConfig = {
   email: string;
   location: string;
   available: string;
+  icp?: string;
+  police?: string;
   specs?: Array<{ label: string; value: string }>;
   socials: Array<{ label: string; href: string; icon: SocialIcon }>;
   nav: Array<{ label: string; href: string }>;

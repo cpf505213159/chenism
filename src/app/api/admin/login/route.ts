@@ -81,13 +81,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: '账号或密码不正确' }, { status: 401 });
   }
 
+  const forwardedProto = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const isHttps = forwardedProto === 'https' || new URL(request.url).protocol === 'https:';
+
   const response = NextResponse.json({ ok: true });
   response.cookies.set(SESSION_COOKIE, createToken(username), {
     httpOnly: true,
     sameSite: 'strict',
     path: '/',
     maxAge: SESSION_MAX_AGE,
-    secure: new URL(request.url).protocol === 'https:',
+    secure: isHttps,
   });
   return response;
 }

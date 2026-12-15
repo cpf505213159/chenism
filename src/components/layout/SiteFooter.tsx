@@ -94,7 +94,31 @@ export function SiteFooter() {
             © {year} {site.name} · 内容与代码均为本人作品
             {adminEnabled && <AdminEntry />}
           </p>
-          <p>Next.js 驱动 · 无第三方追踪</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {site.icp && (
+              <a
+                href="https://beian.miit.gov.cn/"
+                target="_blank"
+                rel="noreferrer noopener"
+                className="transition-colors hover:text-accent"
+              >
+                {site.icp}
+              </a>
+            )}
+            {site.police && (
+              <a
+                href={`https://beian.mps.gov.cn/#/query/webSearch${
+                  site.police.replace(/\D/g, '') ? `?code=${site.police.replace(/\D/g, '')}` : ''
+                }`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="transition-colors hover:text-accent"
+              >
+                {site.police}
+              </a>
+            )}
+            <span>Next.js 驱动 · 无第三方追踪</span>
+          </div>
         </div>
       </Container>
     </footer>

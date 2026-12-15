@@ -287,6 +287,22 @@ export function AdminApp({ user }: { user: string }) {
                 onChange={(e) => patchSite({ available: e.target.value })}
               />
             </Field>
+            <Field title="ICP 备案号（页脚展示）">
+              <input
+                className={input}
+                value={state.site.icp ?? ''}
+                placeholder="例如：豫ICP备2026065154号-1"
+                onChange={(e) => patchSite({ icp: e.target.value })}
+              />
+            </Field>
+            <Field title="公安备案号（可选，30 日内办理后填入）">
+              <input
+                className={input}
+                value={state.site.police ?? ''}
+                placeholder="例如：豫公网安备410xxxxxxxxxxx号"
+                onChange={(e) => patchSite({ police: e.target.value })}
+              />
+            </Field>
           </div>
 
           <Field title="首页一句话定位" hint="显示在姓名下方，建议一行为宜">
