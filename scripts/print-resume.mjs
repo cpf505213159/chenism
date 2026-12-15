@@ -8,7 +8,7 @@ import { mkdirSync, existsSync } from 'node:fs';
 
 const BASE = process.argv.includes('--base')
   ? process.argv[process.argv.indexOf('--base') + 1]
-  : 'http://localhost:3100';
+  : process.env.SITE_URL || 'http://localhost:3100';
 
 mkdirSync('public', { recursive: true });
 

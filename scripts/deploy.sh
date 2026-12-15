@@ -22,8 +22,8 @@ APP="${APP:-chenism}"
 ROOT="${ROOT:-/opt/chenism}"
 BRANCH="${BRANCH:-main}"
 PORT="${PORT:-3100}"
-# 默认「IP + 端口」直连：Host 头用 127.0.0.1:PORT（等价于 curl 默认值），不依赖域名。
-# 备案后改走 Nginx 域名反代时，可显式 HOST_HEADER=chenpf.cloud 让健康检查带域名。
+# 默认检查本机回环 127.0.0.1:PORT（即 Nginx 反代的上游）。
+# 也可显式 HOST_HEADER=chenpf.site 让健康检查带正式域名（经 Nginx 443）。
 HOST_HEADER="${HOST_HEADER:-127.0.0.1:$PORT}"
 LOCK="$ROOT/.deploy.lock"
 STATE="$ROOT/logs/deploy.state"
@@ -69,7 +69,7 @@ verify_endpoints() {
     "http://127.0.0.1:$PORT/api/ask" 2>/dev/null || true)"
   echo "$ask" | grep -q '"ok":true' || { echo "FAIL /api/ask 未命中: ${ask:0:120}"; return 1; }
 
-  # 直连模式校验关键页面；备案前 80 端口属于服务器原有站点，不检查 Nginx 反代。
+  # 校验上游直连的关键页面（公网入口 https://chenpf.site 由 Nginx 反代到同一端口）。
   page="$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 \
     -H "Host: $HOST_HEADER" "http://127.0.0.1:$PORT/resume" 2>/dev/null || echo 000)"
   [ "$page" = "200" ] || { echo "FAIL /resume 页面异常: $page"; return 1; }
