@@ -1,10 +1,10 @@
 {
   "basics": {
     "name": "陈攀峰",
-    "label": "数据分析师 · 电商",
+    "label": "数据分析师 · 电商 · AI 应用",
     "email": "cpf000002@163.com",
     "url": "https://chenpf.site",
-    "summary": "2023 年从洛阳理工学院软件工程专业毕业，毕业后在一家 top 级教培做客服体验分析，后进入电商平台做用户增长与经营分析。日常工作是先把模糊的业务诉求翻译成可验证的假设，再用 SQL 与 Python 把答案算出来，最后推动它变成动作。习惯给结论配口径：每个数字都能说清数据源、时间窗与统计方法。",
+    "summary": "2023 年从洛阳理工学院软件工程专业毕业，毕业后在一家 top 级教培做客服体验分析，后进入电商平台做用户增长与经营分析。日常工作是先把模糊的业务诉求翻译成可验证的假设，再用 SQL 与 Python 把答案算出来，最后推动它变成动作。习惯给结论配口径：每个数字都能说清数据源、时间窗与统计方法。也常用 Claude Code、Codex、DeepSeek Harness 等 AI 编程代理做分析与开发，搭过 Vanna AI + ChromaDB 的自然语言查数（Text-to-SQL）平台，熟悉 MCP、RAG 与 Agent 工作流。",
     "location": {
       "city": "武汉",
       "countryCode": "CN"
@@ -70,6 +70,28 @@
   ],
   "skills": [
     {
+      "name": "AI 与智能体",
+      "keywords": [
+        "Claude Code",
+        "Codex",
+        "DeepSeek Harness",
+        "WorkBuddy",
+        "Qoder",
+        "Antigravity",
+        "GitHub Copilot",
+        "Gemini",
+        "豆包",
+        "MCP",
+        "RAG",
+        "Text-to-SQL",
+        "Vanna AI",
+        "ChromaDB",
+        "ComfyUI",
+        "Agent 工作流"
+      ],
+      "note": "日常用 AI 编程代理（Claude Code / Codex / DeepSeek Harness / WorkBuddy / Qoder）完成取数分析与代码开发；做过 Vanna AI + FastAPI + ChromaDB 的自然语言查数（Text-to-SQL）平台，熟悉 MCP 工具接入、RAG 与 Agent 工作流，并用 ComfyUI 做过图像生成"
+    },
+    {
       "name": "查询与处理",
       "keywords": [
         "SQL",
@@ -116,6 +138,36 @@
         "AB 实验"
       ],
       "note": "电商全链路：进店 → 转化 → 复购 → 售后；也会 Java，能直接对接数据服务与脚本"
+    },
+    {
+      "name": "工程与工具",
+      "keywords": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "FastAPI",
+        "Node.js",
+        "Docker",
+        "Nginx",
+        "PM2",
+        "Git",
+        "Linux",
+        "Playwright",
+        "影刀 RPA"
+      ],
+      "note": "能独立把分析做成站点与服务：个人站 chenpf.site 用 Next.js 自建，服务器 Nginx / PM2 自运维；会用 Playwright 与影刀 RPA 做自动化"
+    },
+    {
+      "name": "其他领域经验",
+      "keywords": [
+        "私域运营",
+        "CRM 客户数据",
+        "公证业务",
+        "绩效考核",
+        "客服体验",
+        "数据质量"
+      ],
+      "note": "除电商外，还做过 CRM / 私域、客服、公证、绩效等业务的数据分析"
     }
   ],
   "awards": [

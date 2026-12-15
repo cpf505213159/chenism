@@ -64,6 +64,12 @@ describe('retrieve', () => {
     expect(hits.map((h) => h.slug)).toContain('resume');
   });
 
+  it('AI 技能与工具问题命中简历', () => {
+    const hits = retrieve('他会不会用 Claude Code', 3);
+    expect(hits.map((h) => h.slug)).toContain('resume');
+    expect(retrieve('用过哪些 AI 工具', 3).map((h) => h.slug)).toContain('resume');
+  });
+
   it('浏览兜底不会把边界问题误判为有内容', () => {
     expect(retrieve('有没有做过实时数仓', 3)).toEqual([]);
     expect(retrieve('他期望薪资多少', 3)).toEqual([]);

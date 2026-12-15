@@ -145,7 +145,7 @@ export function buildChunks(): Chunk[] {
     title: '技能',
     heading: '技能',
     text: [
-      '技能与技术栈（他会什么）：以 SQL 与 Python 为主，Python 侧主要用 Pandas、NumPy 与 scikit-learn；BI 工具用 Power BI；也会 Java。整体偏数据分析与建模，不是纯工程开发。',
+      '技能与技术栈（他会什么）：以 SQL 与 Python 为主，Python 侧主要用 Pandas、NumPy 与 scikit-learn；BI 工具用 Power BI；熟悉 AI 编程代理与 LLM 应用（Claude Code、Codex、DeepSeek Harness、Vanna AI、MCP、RAG、Agent 工作流），也会 Java，能写 FastAPI / Next.js 工程。',
       ...resume.skills.map(
         (g) => `${g.name}：${g.keywords.join('、')}${g.note ? `（${g.note}）` : ''}`,
       ),
