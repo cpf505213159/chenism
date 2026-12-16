@@ -32,14 +32,10 @@ jobs:
         env:
           SITE_URL: https://chenpf.site
 
-      # 静态性守卫：内容页不允许悄悄变成动态渲染（出现 ƒ 即失败）
-      - name: Assert no dynamic content routes
-        run: |
-          if grep -E "^[├└│ ]*ƒ /(projects|resume|$)" .next/routes-manifest.json 2>/dev/null; then
-            echo "内容页出现了动态路由，检查是否误用了 cookies()/headers()/searchParams"
-            exit 1
-          fi
-          echo "OK"
+      # 渲染模式守卫：内容路由必须保持按请求渲染（force-dynamic），
+      # 退回构建期静态会破坏后台保存后的即时生效。读 manifest，不猜符号。
+      - name: Assert content routes stay dynamic
+        run: pnpm check:routes
 
       # 依赖安全基线：16.4.x 之后每月都有安全发版，高危只告警不阻塞
       - run: pnpm audit --audit-level=high || true

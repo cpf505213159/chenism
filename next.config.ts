@@ -21,9 +21,6 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
   },
-  experimental: {
-    optimizePackageImports: [],
-  },
   /**
    * public/live2d 下四个下划线开头的调试页（_gallery / _probe / _exp / _stress）
    * 是本地排查模型用的，不该出现在线上：其中 _stress 一打开就持续播动作。

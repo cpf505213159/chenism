@@ -8,6 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-content.mjs",
+    "check:routes": "node scripts/check-routes.mjs",
     "repos:sync": "node scripts/fetch-repos.mjs --sync-snapshot",
     "print:resume": "node scripts/print-resume.mjs",
     "shoot": "node scripts/shoot.mjs",
