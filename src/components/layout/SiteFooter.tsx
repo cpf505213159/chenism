@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { getAiMode } from '@/lib/ai/guard';
 import { Container } from '@/components/ui/Container';
-import { GithubIcon, MailIcon } from '@/components/ui/Icons';
+import { GithubIcon } from '@/components/ui/Icons';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { site, getSocial, socialHref } from '@/data/site';
 import { isAdminEnabled } from '@/lib/admin/guard';
 import { AdminEntry } from './AdminEntry';
@@ -22,13 +23,11 @@ export function SiteFooter() {
               {site.role} · {site.location}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8rem]">
-              <a
-                href={`mailto:${site.email}`}
+              <CopyEmailButton
+                email={site.email}
                 className="inline-flex items-center gap-1.5 text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
-              >
-                <MailIcon size={13} />
-                {site.email}
-              </a>
+                iconSize={13}
+              />
               {github && (
                 <a
                   href={socialHref(github)}

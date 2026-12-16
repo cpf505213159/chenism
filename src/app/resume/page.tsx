@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
 import { PrintButton } from '@/components/resume/PrintButton';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { ArrowUpRight } from '@/components/ui/Icons';
 import { getResume } from '@/data/resume';
 import { getFeaturedProjects } from '@/lib/content/repository';
@@ -61,7 +62,15 @@ export default function ResumePage() {
             </div>
           </div>
           <div className="flex flex-col items-end gap-2 no-print">
-            <PrintButton />
+            <div className="flex items-center gap-2">
+              <PrintButton />
+              <CopyEmailButton
+                email={resume.basics.email}
+                className="btn-secondary px-3.5 py-1.5 text-[0.8125rem]"
+                label="复制邮箱"
+                icon={false}
+              />
+            </div>
             <a
               href="/resume.json"
               className="font-mono text-[0.68rem] text-faint transition-colors hover:text-accent"

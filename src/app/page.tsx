@@ -2,7 +2,8 @@ import Link from 'next/link';
 import { getAiMode } from '@/lib/ai/guard';
 import { Container, Section } from '@/components/ui/Container';
 import { ProjectCard } from '@/components/project/ProjectCard';
-import { ArrowRight, ArrowUpRight, GithubIcon, DownloadIcon, MailIcon } from '@/components/ui/Icons';
+import { ArrowRight, ArrowUpRight, GithubIcon, DownloadIcon } from '@/components/ui/Icons';
+import { CopyEmailButton } from '@/components/ui/CopyEmailButton';
 import { getFeaturedProjects, getProofMetrics, getAllProjects } from '@/lib/content/repository';
 import { getSiteStats } from '@/lib/site-stats';
 import { DataSnapshot } from '@/components/egg/DataSnapshot';
@@ -248,9 +249,12 @@ export default function HomePage() {
             <p className="mt-3.5 text-[0.9rem] text-muted">{site.available}</p>
           </div>
           <div className="flex flex-col gap-2.5 sm:items-end">
-            <a href={`mailto:${site.email}`} className="btn-primary px-5 py-2.5 text-[0.875rem]">
-              <MailIcon size={15} />
-              {site.email}
+            <CopyEmailButton email={site.email} className="btn-primary px-5 py-2.5 text-[0.875rem]" />
+            <a
+              href={`mailto:${site.email}`}
+              className="font-mono text-[0.72rem] text-faint transition-colors hover:text-accent"
+            >
+              用邮件客户端打开 →
             </a>
             <a
               href="/resume.json"
