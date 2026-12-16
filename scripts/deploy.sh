@@ -39,6 +39,7 @@ exec > >(tee -a "$LOG") 2>&1
 echo "---------- $(date '+%F %T')  deploy $MODE  ----------"
 
 CONTENT_BAK="$(mktemp -d /tmp/chenism-content.XXXXXX)"
+ACCESS_PASSWORD="$(grep -m1 '^SITE_ACCESS_PASSWORD=' "$ROOT/.env.local" 2>/dev/null | cut -d= -f2- || true)"
 
 acquire_lock() {
   exec 9>"$LOCK"
@@ -53,24 +54,33 @@ health_check() {
     code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 \
       -H "Host: $HOST_HEADER" "http://127.0.0.1:$PORT/" 2>/dev/null || echo 000)"
     [ "$code" = "200" ] && return 0
+    # 开了整站访问密码时，首页会 307 到 /unlock，也是健康状态
+    [ -n "$ACCESS_PASSWORD" ] && [ "$code" = "307" ] && return 0
     sleep 2
   done
   return 1
 }
 
 verify_endpoints() {
-  local cc ask page
-  cc="$(curl -s -D - -o /dev/null -H "Host: $HOST_HEADER" \
+  local cc ask page jar
+  jar="$(mktemp)"
+  if [ -n "$ACCESS_PASSWORD" ]; then
+    # 先用访问密码换到 30 天 Cookie，后续检查都带它
+    curl -s -c "$jar" -H "Host: $HOST_HEADER" -H 'content-type: application/json' \
+      -d "{\"password\":\"$ACCESS_PASSWORD\"}" -X POST \
+      "http://127.0.0.1:$PORT/api/unlock" >/dev/null 2>&1 || true
+  fi
+  cc="$(curl -s -D - -o /dev/null -b "$jar" -H "Host: $HOST_HEADER" \
     "http://127.0.0.1:$PORT/resume.json" 2>/dev/null | grep -i '^cache-control' || true)"
   echo "$cc" | grep -qi 'no-store' || { echo "FAIL /resume.json 缓存头异常: ${cc:-无}"; return 1; }
 
-  ask="$(curl -s -X POST -H 'content-type: application/json' \
+  ask="$(curl -s -b "$jar" -X POST -H 'content-type: application/json' \
     -d '{"q":"指标口径是怎么统一的"}' --max-time 10 \
     "http://127.0.0.1:$PORT/api/ask" 2>/dev/null || true)"
   echo "$ask" | grep -q '"ok":true' || { echo "FAIL /api/ask 未命中: ${ask:0:120}"; return 1; }
 
   # 校验上游直连的关键页面（公网入口 https://chenpf.site 由 Nginx 反代到同一端口）。
-  page="$(curl -s -o /dev/null -w '%{http_code}' --max-time 8 \
+  page="$(curl -s -b "$jar" -o /dev/null -w '%{http_code}' --max-time 8 \
     -H "Host: $HOST_HEADER" "http://127.0.0.1:$PORT/resume" 2>/dev/null || echo 000)"
   [ "$page" = "200" ] || { echo "FAIL /resume 页面异常: $page"; return 1; }
   return 0
