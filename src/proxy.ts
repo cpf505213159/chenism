@@ -17,6 +17,7 @@ export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname === '/unlock' || pathname === '/api/unlock') return NextResponse.next();
   if (pathname === '/favicon.ico' || pathname === '/icon.svg') return NextResponse.next();
+  if (pathname.startsWith('/live2d/') || pathname.startsWith('/_l2d/')) return NextResponse.next();
 
   if (verifyAccessToken(request.cookies.get(ACCESS_COOKIE)?.value)) return NextResponse.next();
 
@@ -32,5 +33,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // 静态资源不走闸门，否则登录页自己的 CSS/JS 也加载不出来。
-  matcher: ['/((?!_next/static|_next/image).*)'],
+  matcher: ['/((?!_next/static|_next/image|live2d/|_l2d/).*)'],
 };
