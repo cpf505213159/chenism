@@ -53,6 +53,7 @@ health_check() {
   for _ in $(seq 1 15); do
     code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 \
       -H "Host: $HOST_HEADER" "http://127.0.0.1:$PORT/" 2>/dev/null || echo 000)"
+    [ -n "${DEPLOY_DEBUG:-}" ] && echo "health_check: code=$code gate=$([ -n "$ACCESS_PASSWORD" ] && echo on || echo off)"
     [ "$code" = "200" ] && return 0
     # 开了整站访问密码时，首页会 307 到 /unlock，也是健康状态
     [ -n "$ACCESS_PASSWORD" ] && [ "$code" = "307" ] && return 0
