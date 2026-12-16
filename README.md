@@ -275,6 +275,10 @@ DEEPSEEK_API_KEY=sk-你的秘钥
 
 > 需要诚实说明：这份评测集同时被用来调过阈值、同义词与切块方式，它现在已经是 dev set，不再是无偏测试集。要评估"否定/限定"这类语义能力，应当补一批**从未参与调参**的新题。
 
+## 访问密码（整站保护）
+
+在 `.env.local` 或服务器环境变量里设 `SITE_ACCESS_PASSWORD=你的密码` 即启用：除 `_next` 静态资源外，所有页面与 `/api/*` 都会先跳到 `/unlock` 输入密码；验证后发一个 30 天有效的 HMAC 签名 Cookie（`chenism_access`，httpOnly）。不设该变量时整站照旧公开。改密码后旧 Cookie 自动失效；也可以另设 `SITE_ACCESS_SECRET` 作为独立的签名密钥（不设则由访问密码派生）。`/api/unlock` 同 IP 5 分钟 5 次限流。
+
 ## 一个彩蛋
 
 首页按 **Shift + D**（在输入框里打字不会触发），会展开「本站数据快照」：项目数、指标条数、正文总字数、技术栈出现频次——数据来自站点自己的内容文件，构建时算好。
@@ -307,6 +311,7 @@ ADMIN_ENABLED=1                   # 关键：生产显式开启后台
 ADMIN_USER=admin
 ADMIN_PASSWORD=换成强密码          # 至少 6 位
 ADMIN_SECRET=一段稳定的长随机串     # 强烈建议设，避免改密码使会话全失效
+SITE_ACCESS_PASSWORD=访问密码       # 可选：设了就是整站访问密码
 # DEEPSEEK_API_KEY=sk-...         # 仅 AI_MODE=answer 时需要
 
 # 3. 常驻启动
