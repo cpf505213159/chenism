@@ -161,7 +161,7 @@ export function Companion() {
     }
   }
 
-  if (pathname?.startsWith('/admin')) return null;
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/unlock')) return null;
   if (!mounted) return null;
 
   return (
